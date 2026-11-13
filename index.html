@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 6 Math Quest · Topic 3: Numeric &amp; Algebraic Expressions</title>
+<meta name="description" content="Grade 6 maths revision quizzes for enVision Topic 3, Lessons 3-1 to 3-4: exponents, GCF and LCM, order of operations and algebraic expressions.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2314213d'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%23ffb347' font-family='Arial' font-weight='900'>x²</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<script src="assets/qr.js"></script>
+<script src="assets/lessons.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand"><div class="dot">∑</div><div>GRADE 6 MATHEMATICS<br><span style="font-weight:700">Math Department</span></div></div>
+    <a class="btn small no-print" href="qr/">🖨️ QR posters</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-main">
+      <span class="tag">TOPIC 3 · enVision Mathematics</span>
+      <h1>Math <span class="hl">Quest</span><br>Numeric &amp; Algebraic Expressions</h1>
+      <p>Pick a lesson, answer 15 questions and collect your stars. Use 💡 hints when you're stuck and read each explanation to learn from every answer.</p>
+      <div class="hero-stats">
+        <span class="pill">📚 4 lessons</span>
+        <span class="pill">❓ 60 questions</span>
+        <span class="pill">⭐ Earn up to 3 stars</span>
+      </div>
+      <div class="hero-sym">x³</div>
+    </div>
+
+    <div class="card join" id="join">
+      <h2>🎟️ Join with a PIN</h2>
+      <p>Type the 4-digit PIN your teacher shows on the board.</p>
+      <form class="pinbox" id="pinForm" autocomplete="off">
+        <input inputmode="numeric" maxlength="1" aria-label="PIN digit 1">
+        <input inputmode="numeric" maxlength="1" aria-label="PIN digit 2">
+        <input inputmode="numeric" maxlength="1" aria-label="PIN digit 3">
+        <input inputmode="numeric" maxlength="1" aria-label="PIN digit 4">
+      </form>
+      <div class="pin-msg" id="pinMsg"></div>
+      <button class="btn dark" id="pinGo" type="button" style="margin-top:6px">Join quiz →</button>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <div>
+      <h2>Choose your lesson</h2>
+      <p>Lessons 3-1 to 3-4 · 15 multiple-choice questions each</p>
+    </div>
+  </div>
+  <div class="grid" id="lessonGrid"></div>
+
+  <div class="card teacher no-print">
+    <div>
+      <h3>👩‍🏫 Teacher corner</h3>
+      <p>Show a lesson's QR code and PIN on the board, or print all four QR posters for the classroom.</p>
+    </div>
+    <a class="btn primary" href="qr/">🖨️ Print QR posters</a>
+  </div>
+
+  <footer>Grade 6 Mathematics · Topic 3 revision · Questions based on enVision Mathematics Grade 6, Volume 1</footer>
+</div>
+
+<div class="modal" id="qrModal" role="dialog" aria-modal="true">
+  <div class="card" id="qrCard">
+    <button class="close" aria-label="Close" onclick="closeQR()">×</button>
+    <span class="pill" id="mNum"></span>
+    <h2 id="mTitle" style="font-size:28px;margin-top:10px"></h2>
+    <div class="qr-frame" id="mQR"></div>
+    <div style="font-weight:800;color:var(--ink-2)">or join with PIN</div>
+    <div class="big-pin" id="mPin"></div>
+    <div class="url" id="mUrl"></div>
+  </div>
+</div>
+
+<script>
+const grid = document.getElementById("lessonGrid");
+Object.entries(LESSONS).forEach(([id, L]) => {
+  const card = document.createElement("article");
+  card.className = "card lesson";
+  applyTheme(card, L.theme);
+  card.innerHTML = `
+    <div class="top">
+      <span class="num">LESSON ${L.num}</span>
+      <div class="icon">${L.icon}</div>
+      <h3>${L.title}</h3>
+    </div>
+    <div class="body">
+      <p class="goal">🎯 ${L.goal}</p>
+      <div class="meta">
+        <span class="pill">❓ ${L.questions.length} questions</span>
+        <span class="pill">📖 ${L.pages}</span>
+        <span class="pill pin-chip">PIN ${L.pin}</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="${lessonUrl(id)}">▶ Start quiz</a>
+        <button class="btn" type="button" data-qr="${id}">📱 QR &amp; PIN</button>
+      </div>
+    </div>`;
+  grid.appendChild(card);
+});
+
+// QR modal
+const modal = document.getElementById("qrModal");
+grid.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-qr]");
+  if (!b) return;
+  const id = b.dataset.qr, L = LESSONS[id], url = lessonUrl(id);
+  applyTheme(document.getElementById("qrCard"), L.theme);
+  document.getElementById("mNum").textContent = `${L.icon} Lesson ${L.num}`;
+  document.getElementById("mTitle").textContent = L.title;
+  document.getElementById("mQR").innerHTML = QR.svg(url, { color: "#14213d" });
+  document.getElementById("mPin").textContent = L.pin;
+  document.getElementById("mUrl").textContent = url.replace(/^https?:\/\//, "");
+  modal.classList.add("open");
+});
+function closeQR() { modal.classList.remove("open"); }
+modal.addEventListener("click", (e) => { if (e.target === modal) closeQR(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeQR(); });
+
+// PIN entry
+const boxes = [...document.querySelectorAll(".pinbox input")];
+const msg = document.getElementById("pinMsg");
+boxes.forEach((inp, i) => {
+  inp.addEventListener("input", () => {
+    inp.value = inp.value.replace(/\D/g, "").slice(-1);
+    if (inp.value && i < 3) boxes[i + 1].focus();
+    if (boxes.every((b) => b.value)) tryPin();
+  });
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace" && !inp.value && i > 0) boxes[i - 1].focus();
+    if (e.key === "Enter") tryPin();
+  });
+  inp.addEventListener("paste", (e) => {
+    const d = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 4);
+    if (!d) return;
+    e.preventDefault();
+    d.split("").forEach((c, k) => (boxes[k].value = c));
+    if (d.length === 4) tryPin();
+  });
+});
+document.getElementById("pinGo").addEventListener("click", tryPin);
+document.getElementById("pinForm").addEventListener("submit", (e) => { e.preventDefault(); tryPin(); });
+
+function tryPin() {
+  const pin = boxes.map((b) => b.value).join("");
+  if (pin.length < 4) { msg.className = "pin-msg err"; msg.textContent = "Enter all 4 digits."; return; }
+  const hit = Object.entries(LESSONS).find(([, L]) => L.pin === pin);
+  if (!hit) {
+    msg.className = "pin-msg err"; msg.textContent = "Hmm, that PIN doesn't match a quiz. Try again!";
+    const f = document.getElementById("pinForm"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+    boxes.forEach((b) => (b.value = "")); boxes[0].focus();
+    return;
+  }
+  msg.className = "pin-msg ok"; msg.textContent = `✅ Joining Lesson ${hit[1].num}: ${hit[1].title}…`;
+  setTimeout(() => (location.href = lessonUrl(hit[0])), 600);
+}
+
+// ?pin=6031 in the address jumps straight in
+const qp = new URLSearchParams(location.search).get("pin");
+if (qp && /^\d{4}$/.test(qp)) { qp.split("").forEach((c, k) => (boxes[k].value = c)); tryPin(); }
+</script>
+</body>
+</html>
