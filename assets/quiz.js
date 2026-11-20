@@ -35,7 +35,7 @@
         <div class="content">
           <div class="rules">
             <div class="rule"><b>15</b><span>multiple-choice questions</span></div>
-            <div class="rule"><b>+10</b><span>points per correct answer (+5 if you use a hint)</span></div>
+            <div class="rule"><b>+10</b><span>points per correct answer (+5 if you use a ${L.questions[0].m ? "mini-lesson" : "hint"})</span></div>
             <div class="rule"><b>⭐⭐⭐</b><span>score 90% or more for 3 stars</span></div>
           </div>
           <label class="field" for="sname">What's your name?</label>
@@ -102,11 +102,11 @@
           <div class="answers">
             ${q.order.map((o, k) => `<button class="ans" data-k="${k}"><span class="letter">${LETTERS[k]}</span><span>${q.c[o]}</span><span class="mark"></span></button>`).join("")}
           </div>
-          <div class="hint" id="hint">💡 <b>Hint:</b> ${q.h}</div>
+          ${q.m ? miniLesson(q.m) : `<div class="hint" id="hint">💡 <b>Hint:</b> ${q.h}</div>`}
           <div class="feedback" id="fb"></div>
           <div class="qtools" id="tools">
             <div class="mascot"><span class="face">🦉</span> ${pick(MASCOT)}</div>
-            <button class="btn small" id="hintBtn">💡 Show hint <span style="opacity:.6;font-weight:700">(−5)</span></button>
+            <button class="btn small" id="hintBtn">${q.m ? "📘 Mini-lesson" : "💡 Show hint"} <span style="opacity:.6;font-weight:700">(−5)</span></button>
           </div>
           <div class="next-row" id="nextRow" style="display:none">
             <button class="btn primary" id="nextBtn">${state.i === state.qs.length - 1 ? "🏁 See my results" : "Next question →"}</button>
@@ -122,6 +122,19 @@
     };
     $("#nextBtn").onclick = next;
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function miniLesson(m) {
+    return `<div class="hint mini" id="hint">
+      <div class="mini-head"><span class="mini-tag">📘 MINI-LESSON</span><b>${m.t}</b></div>
+      <p class="mini-idea">💡 ${m.idea}</p>
+      <div class="mini-ex">
+        <div class="mini-ex-q"><span class="mini-lbl">Example</span> ${m.ex}</div>
+        <ol class="mini-steps">${m.s.map((st) => `<li>${st}</li>`).join("")}</ol>
+        ${m.a ? `<div class="mini-ans">✅ ${m.a}</div>` : ""}
+      </div>
+      <div class="mini-foot">Now use the same steps on your question! 🦉</div>
+    </div>`;
   }
 
   function choose(k) {
