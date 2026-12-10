@@ -322,3 +322,13 @@ label.field { display: block; font-weight: 800; margin-bottom: 8px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Term 1 Final: small diagrams (number lines, coordinate planes) inside questions */
+.viz { display: block; margin: 12px auto 0; width: 100%; max-width: 340px; height: auto; }
+.viz.plane { max-width: 260px; }
+.mini .viz { max-width: 260px; }
+.final-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 26px; padding: 20px 24px; background: linear-gradient(120deg, #fff8db, #ffe7f3); }
+.final-banner h3 { margin: 0; font-size: 22px; }
+.final-banner p { margin: 4px 0 0; color: var(--ink-2); font-weight: 600; }
+.grid .topic-head { grid-column: 1 / -1; margin: 10px 0 -6px; font-size: 20px; color: var(--ink-2); }
+.grid .topic-head:first-child { margin-top: 0; }

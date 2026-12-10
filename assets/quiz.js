@@ -23,7 +23,7 @@
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem("mq-student") || "{}"); } catch (e) {}
     let best = null;
-    try { best = JSON.parse(localStorage.getItem("mq-best-" + id) || "null"); } catch (e) {}
+    try { best = JSON.parse(localStorage.getItem("mq-best-" + QUIZ_PREFIX + id) || "null"); } catch (e) {}
     app.innerHTML = `
       <div class="card intro screen active">
         <div class="banner">
@@ -34,7 +34,7 @@
         </div>
         <div class="content">
           <div class="rules">
-            <div class="rule"><b>15</b><span>multiple-choice questions</span></div>
+            <div class="rule"><b>${L.questions.length}</b><span>multiple-choice questions</span></div>
             <div class="rule"><b>+10</b><span>points per correct answer (+5 if you use a ${L.questions[0].m ? "mini-lesson" : "hint"})</span></div>
             <div class="rule"><b>⭐⭐⭐</b><span>score 90% or more for 3 stars</span></div>
           </div>
@@ -194,8 +194,8 @@
     const secs = Math.round((Date.now() - state.t0) / 1000);
     const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
     try {
-      const prev = JSON.parse(localStorage.getItem("mq-best-" + id) || "null");
-      if (!prev || pct > prev.pct) localStorage.setItem("mq-best-" + id, JSON.stringify({ pct, stars }));
+      const prev = JSON.parse(localStorage.getItem("mq-best-" + QUIZ_PREFIX + id) || "null");
+      if (!prev || pct > prev.pct) localStorage.setItem("mq-best-" + QUIZ_PREFIX + id, JSON.stringify({ pct, stars }));
     } catch (e) {}
     const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
     const C = 2 * Math.PI * 78;
@@ -225,7 +225,7 @@
         </div>
         <div class="btns">
           <button class="btn primary" id="again">🔁 Try again</button>
-          <a class="btn" href="${SITE_ROOT}">🏠 All lessons</a>
+          <a class="btn" href="${hubUrl()}">🏠 All lessons</a>
           ${nextLesson() ? `<a class="btn dark" href="${lessonUrl(nextLesson())}">Next: Lesson ${nextLesson()} →</a>` : ""}
         </div>
         <div class="review">

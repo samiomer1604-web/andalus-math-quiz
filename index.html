@@ -11,6 +11,7 @@
 <script src="assets/common.js"></script>
 <script src="assets/qr.js"></script>
 <script src="assets/lessons.js"></script>
+<script src="assets/final-lessons.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -45,6 +46,14 @@
       <button class="btn dark" id="pinGo" type="button" style="margin-top:6px">Join quiz →</button>
     </div>
   </section>
+
+  <div class="card final-banner">
+    <div>
+      <h3>🎓 NEW: Term 1 Final Exam 2026-2027 revision</h3>
+      <p>11 lessons from Topics 1 to 4 · 165 exam-style questions with mini-lessons</p>
+    </div>
+    <a class="btn primary" href="final/">Start revising →</a>
+  </div>
 
   <div class="section-title">
     <div>
@@ -154,7 +163,12 @@ document.getElementById("pinForm").addEventListener("submit", (e) => { e.prevent
 function tryPin() {
   const pin = boxes.map((b) => b.value).join("");
   if (pin.length < 4) { msg.className = "pin-msg err"; msg.textContent = "Enter all 4 digits."; return; }
-  const hit = Object.entries(LESSONS).find(([, L]) => L.pin === pin);
+  // PINs from the Topic 3 quizzes and from the Term 1 Final section both work here
+  const all = [
+    ...Object.entries(LESSONS).map(([id, L]) => [id, L, ""]),
+    ...Object.entries(window.FINAL_LESSONS || {}).map(([id, L]) => [id, L, "final/"])
+  ];
+  const hit = all.find(([, L]) => L.pin === pin);
   if (!hit) {
     msg.className = "pin-msg err"; msg.textContent = "Hmm, that PIN doesn't match a quiz. Try again!";
     const f = document.getElementById("pinForm"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
@@ -162,7 +176,7 @@ function tryPin() {
     return;
   }
   msg.className = "pin-msg ok"; msg.textContent = `✅ Joining Lesson ${hit[1].num}: ${hit[1].title}…`;
-  setTimeout(() => (location.href = lessonUrl(hit[0])), 600);
+  setTimeout(() => (location.href = lessonUrl(hit[0], hit[2])), 600);
 }
 
 // ?pin=6031 in the address jumps straight in

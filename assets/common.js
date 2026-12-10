@@ -3,7 +3,10 @@
   const src = document.currentScript.src;
   const ROOT = src.slice(0, src.lastIndexOf("/assets/") + 1);
   window.SITE_ROOT = ROOT;
-  window.lessonUrl = (id) => ROOT + id + "/";
+  // QUIZ_PREFIX is "" for the Topic 3 quizzes and "final/" for the Term 1 Final section
+  window.QUIZ_PREFIX = window.QUIZ_PREFIX || "";
+  window.lessonUrl = (id, prefix) => ROOT + (prefix == null ? window.QUIZ_PREFIX : prefix) + id + "/";
+  window.hubUrl = () => ROOT + window.QUIZ_PREFIX;
 
   window.applyTheme = (el, t) => {
     el.style.setProperty("--a", t.a);
