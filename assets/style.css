@@ -322,3 +322,10 @@ label.field { display: block; font-weight: 800; margin-bottom: 8px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Topic switch on the home page */
+.topic-tabs { display: flex; gap: 12px; flex-wrap: wrap; margin: 34px 0 -18px; }
+.topic-tab { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 20px; text-align: left; line-height: 1.15; }
+.topic-tab span { font-size: 13px; font-weight: 700; opacity: .8; }
+.qr-topics { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 0; }
+@media print { .topic-tabs, .qr-topics { display: none; } }

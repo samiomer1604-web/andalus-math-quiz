@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grade 6 Math Quest · Topic 3: Numeric &amp; Algebraic Expressions</title>
-<meta name="description" content="Grade 6 maths revision quizzes for enVision Topic 3: exponents, GCF and LCM, order of operations, algebraic and equivalent expressions.">
+<title>Grade 6 Math Quest · enVision Mathematics</title>
+<meta name="description" content="Grade 6 maths revision quizzes for enVision Mathematics: Topic 3 (numeric and algebraic expressions) and Topic 5 (ratio and rate).">
 <meta name="theme-color" content="#14213d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2314213d'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%23ffb347' font-family='Arial' font-weight='900'>x²</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/common.js"></script>
 <script src="assets/qr.js"></script>
 <script src="assets/lessons.js"></script>
+<script src="assets/lessons-t5a.js"></script>
+<script src="assets/lessons-t5b.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -21,15 +23,15 @@
 
   <section class="hero">
     <div class="hero-main">
-      <span class="tag">TOPIC 3 · enVision Mathematics</span>
-      <h1>Math <span class="hl">Quest</span><br>Numeric &amp; Algebraic Expressions</h1>
+      <span class="tag" id="heroTag">TOPIC 3 · enVision Mathematics</span>
+      <h1>Math <span class="hl">Quest</span><br><span id="heroName">Numeric &amp; Algebraic Expressions</span></h1>
       <p>Pick a lesson, answer 15 questions and collect your stars. Use 💡 hints when you're stuck and read each explanation to learn from every answer.</p>
       <div class="hero-stats">
         <span class="pill" id="nLessons">📚 lessons</span>
         <span class="pill" id="nQuestions">❓ questions</span>
         <span class="pill">⭐ Earn up to 3 stars</span>
       </div>
-      <div class="hero-sym">x³</div>
+      <div class="hero-sym" id="heroSym">x³</div>
     </div>
 
     <div class="card join" id="join">
@@ -46,6 +48,8 @@
     </div>
   </section>
 
+  <div class="topic-tabs" id="topicTabs" role="tablist" aria-label="Choose a topic"></div>
+
   <div class="section-title">
     <div>
       <h2>Choose your lesson</h2>
@@ -57,12 +61,12 @@
   <div class="card teacher no-print">
     <div>
       <h3>👩‍🏫 Teacher corner</h3>
-      <p>Show a lesson's QR code and PIN on the board, or print all four QR posters for the classroom.</p>
+      <p>Show a lesson's QR code and PIN on the board, or print the QR posters for the classroom.</p>
     </div>
-    <a class="btn primary" href="qr/">🖨️ Print QR posters</a>
+    <a class="btn primary" href="qr/" id="qrLink">🖨️ Print QR posters</a>
   </div>
 
-  <footer>Grade 6 Mathematics · Topic 3 revision · Questions based on enVision Mathematics Grade 6, Volume 1</footer>
+  <footer id="foot">Grade 6 Mathematics · Questions based on enVision Mathematics Grade 6</footer>
 </div>
 
 <div class="modal" id="qrModal" role="dialog" aria-modal="true">
@@ -79,15 +83,42 @@
 
 <script>
 const grid = document.getElementById("lessonGrid");
-const ids = Object.keys(LESSONS);
-document.getElementById("nLessons").textContent = `📚 ${ids.length} lessons`;
-document.getElementById("nQuestions").textContent = `❓ ${ids.reduce((n, k) => n + LESSONS[k].questions.length, 0)} questions`;
-document.getElementById("lessonRange").textContent = `Lessons ${ids[0]} to ${ids[ids.length - 1]} · 15 multiple-choice questions each`;
-Object.entries(LESSONS).forEach(([id, L]) => {
-  const card = document.createElement("article");
-  card.className = "card lesson";
-  applyTheme(card, L.theme);
-  card.innerHTML = `
+const TOPICS = {
+  3: { name: "Numeric &amp; Algebraic Expressions", sym: "x³", vol: "Volume 1" },
+  5: { name: "Understand and Use Ratio and Rate", sym: "3:4", vol: "Volume 1" }
+};
+const topicOf = (id) => LESSONS[id].topic || Number(id.split("-")[0]);
+const topicIds = Object.keys(TOPICS).map(Number);
+let topic = Number(new URLSearchParams(location.search).get("topic"));
+if (!TOPICS[topic]) { try { topic = Number(localStorage.getItem("mq-topic")); } catch (e) {} }
+if (!TOPICS[topic]) topic = topicIds[topicIds.length - 1];
+
+const tabs = document.getElementById("topicTabs");
+tabs.innerHTML = topicIds.map((t) => `<button class="btn topic-tab" type="button" role="tab" data-topic="${t}">Topic ${t}<span>${TOPICS[t].name}</span></button>`).join("");
+tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-topic]"); if (b) showTopic(Number(b.dataset.topic)); });
+
+function showTopic(t) {
+  topic = t;
+  try { localStorage.setItem("mq-topic", t); } catch (e) {}
+  tabs.querySelectorAll(".topic-tab").forEach((b) => { const on = Number(b.dataset.topic) === t; b.classList.toggle("primary", on); b.setAttribute("aria-selected", on); });
+  const T = TOPICS[t], ids = Object.keys(LESSONS).filter((id) => topicOf(id) === t);
+  document.getElementById("heroTag").textContent = `TOPIC ${t} · enVision Mathematics`;
+  document.getElementById("heroName").innerHTML = T.name;
+  document.getElementById("heroSym").textContent = T.sym;
+  document.getElementById("nLessons").textContent = `📚 ${ids.length} lessons`;
+  document.getElementById("nQuestions").textContent = `❓ ${ids.reduce((n, k) => n + LESSONS[k].questions.length, 0)} questions`;
+  document.getElementById("lessonRange").textContent = `Topic ${t} · Lessons ${ids[0]} to ${ids[ids.length - 1]} · 15 multiple-choice questions each`;
+  document.getElementById("qrLink").href = `qr/?topic=${t}`;
+  document.getElementById("foot").textContent = `Grade 6 Mathematics · Topic ${t} revision · Questions based on enVision Mathematics Grade 6`;
+  document.title = `Grade 6 Math Quest · Topic ${t}: ${T.name.replace("&amp;", "&")}`;
+  const u = new URL(location.href); u.searchParams.set("topic", t); history.replaceState(null, "", u);
+  grid.innerHTML = "";
+  ids.forEach((id) => {
+    const L = LESSONS[id];
+    const card = document.createElement("article");
+    card.className = "card lesson";
+    applyTheme(card, L.theme);
+    card.innerHTML = `
     <div class="top">
       <span class="num">LESSON ${L.num}</span>
       <div class="icon">${L.icon}</div>
@@ -95,7 +126,7 @@ Object.entries(LESSONS).forEach(([id, L]) => {
     </div>
     <div class="body">
       <p class="goal">🎯 ${L.goal}</p>
-      ${L.questions[0].m ? `<span class="pill" style="align-self:flex-start;background:#fff8db">📘 NEW: mini-lessons in every hint</span>` : ""}
+      ${L.questions[0].m ? `<span class="pill" style="align-self:flex-start;background:#fff8db">📘 Mini-lessons in every hint</span>` : ""}
       <div class="meta">
         <span class="pill">❓ ${L.questions.length} questions</span>
         <span class="pill">📖 ${L.pages}</span>
@@ -106,8 +137,10 @@ Object.entries(LESSONS).forEach(([id, L]) => {
         <button class="btn" type="button" data-qr="${id}">📱 QR &amp; PIN</button>
       </div>
     </div>`;
-  grid.appendChild(card);
-});
+    grid.appendChild(card);
+  });
+}
+showTopic(topic);
 
 // QR modal
 const modal = document.getElementById("qrModal");
