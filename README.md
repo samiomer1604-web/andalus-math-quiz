@@ -43,6 +43,12 @@ Topic 3 (Lessons 3-1 to 3-6) and Topic 5 (Lessons 5-1 to 5-10).
 | Grade 3 · 9-7 Divide by 9 | `/g3/9-7/` | 3097 |
 | Grade 3 · 9-8 Divide by 7 | `/g3/9-8/` | 3098 |
 | Grade 3 · 9-9 Multiply and Divide Fluently within 100 | `/g3/9-9/` | 3099 |
+| Grade 3 · 10-1 Patterns with Multiples of 10 | `/g3/10-1/` | 3101 |
+| Grade 3 · 10-2 More Multiplication Patterns | `/g3/10-2/` | 3102 |
+| Grade 3 · 10-3 Understand the Associative Property | `/g3/10-3/` | 3103 |
+| Grade 3 · 10-4 Two-Step Problems Involving Multiplication and Division | `/g3/10-4/` | 3104 |
+| Grade 3 · 10-5 Solve Two-Step Problems | `/g3/10-5/` | 3105 |
+| Grade 3 · 10-6 Explain the Reasonableness of a Solution | `/g3/10-6/` | 3106 |
 | Grade 4 · 8-1 Equivalent Fractions | `/g4/8-1/` | 4081 |
 | Grade 4 · 8-2 Generate Equivalent Fractions Using Models | `/g4/8-2/` | 4082 |
 | Grade 4 · 8-3 Generate Equivalent Fractions Using Number Lines | `/g4/8-3/` | 4083 |
