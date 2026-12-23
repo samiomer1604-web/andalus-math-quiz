@@ -26,6 +26,49 @@ Topic 3 (Lessons 3-1 to 3-6) and Topic 5 (Lessons 5-1 to 5-10).
 | Grade 4 · 8-3 Generate Equivalent Fractions Using Number Lines | `/g4/8-3/` | 4083 |
 | Grade 4 · 8-4 Compare Fractions Using Benchmarks | `/g4/8-4/` | 4084 |
 | Grade 4 · 8-5 Other Ways to Compare Fractions | `/g4/8-5/` | 4085 |
+| Grade 4 · 9-1 Understand Decomposing Fractions | `/g4/9-1/` | 4091 |
+| Grade 4 · 9-2 Represent Adding Fractions | `/g4/9-2/` | 4092 |
+| Grade 4 · 9-3 Add Fractions with Like Denominators | `/g4/9-3/` | 4093 |
+| Grade 4 · 9-4 Represent Subtracting Fractions | `/g4/9-4/` | 4094 |
+| Grade 4 · 9-5 Subtract Fractions with Like Denominators | `/g4/9-5/` | 4095 |
+| Grade 4 · 9-6 Solve Problems Involving Fractions | `/g4/9-6/` | 4096 |
+| Grade 4 · 10-1 Understand Decomposing Mixed Numbers | `/g4/10-1/` | 4101 |
+| Grade 4 · 10-2 Represent Adding Mixed Numbers | `/g4/10-2/` | 4102 |
+| Grade 4 · 10-3 Add Mixed Numbers | `/g4/10-3/` | 4103 |
+| Grade 4 · 10-4 Represent Subtracting Mixed Numbers | `/g4/10-4/` | 4104 |
+| Grade 4 · 10-5 Subtract Mixed Numbers | `/g4/10-5/` | 4105 |
+| Grade 4 · 10-6 Solve Problems Involving Mixed Numbers | `/g4/10-6/` | 4106 |
+| Grade 4 · 11-1 Represent Multiplication of a Unit Fraction by a Whole Number | `/g4/11-1/` | 4111 |
+| Grade 4 · 11-2 Understand Multiplying a Fraction by a Whole Number | `/g4/11-2/` | 4112 |
+| Grade 4 · 11-3 Multiply a Fraction by a Whole Number | `/g4/11-3/` | 4113 |
+| Grade 4 · 11-4 Multiply a Mixed Number by a Whole Number | `/g4/11-4/` | 4114 |
+| Grade 4 · 11-5 Solve Problems Involving Fractions and Mixed Numbers | `/g4/11-5/` | 4115 |
+| Grade 4 · 12-1 Understand Tenths and Hundredths | `/g4/12-1/` | 4121 |
+| Grade 4 · 12-2 Understand Decimal Notation | `/g4/12-2/` | 4122 |
+| Grade 4 · 12-3 Compare Decimals | `/g4/12-3/` | 4123 |
+| Grade 4 · 12-4 Adding Decimals Using Fractions | `/g4/12-4/` | 4124 |
+| Grade 4 · 12-5 Solve Problems Involving Money | `/g4/12-5/` | 4125 |
+| Grade 4 · 13-1 Relate Metric Units | `/g4/13-1/` | 4131 |
+| Grade 4 · 13-2 Relate Customary Units of Weight | `/g4/13-2/` | 4132 |
+| Grade 4 · 13-3 Relate Customary Units of Capacity | `/g4/13-3/` | 4133 |
+| Grade 4 · 13-4 Convert Units of Time | `/g4/13-4/` | 4134 |
+| Grade 4 · 13-5 Solve Problems That Involve Units of Measure | `/g4/13-5/` | 4135 |
+| Grade 4 · 13-6 Solve More Problems That Involve Units of Measure | `/g4/13-6/` | 4136 |
+| Grade 4 · 13-7 Solve Problems Using a Perimeter Formula | `/g4/13-7/` | 4137 |
+| Grade 4 · 13-8 Solve Problems Using an Area Formula | `/g4/13-8/` | 4138 |
+| Grade 4 · 13-9 Solve Problems Involving Perimeter and Area | `/g4/13-9/` | 4139 |
+| Grade 4 · 13-10 Display and Interpret Data on a Line Plot | `/g4/13-10/` | 4310 |
+| Grade 4 · 13-11 Solve Problems Involving Data on a Line Plot | `/g4/13-11/` | 4311 |
+| Grade 4 · 14-1 Understand Lines, Line Segments, and Rays | `/g4/14-1/` | 4141 |
+| Grade 4 · 14-2 Classify Angles | `/g4/14-2/` | 4142 |
+| Grade 4 · 14-3 Draw and Measure Angles | `/g4/14-3/` | 4143 |
+| Grade 4 · 14-4 Understand Parallel and Perpendicular Lines | `/g4/14-4/` | 4144 |
+| Grade 4 · 14-5 Add and Subtract Angle Measures | `/g4/14-5/` | 4145 |
+| Grade 4 · 14-6 Solve Problems Involving Unknown Angle Measures | `/g4/14-6/` | 4146 |
+| Grade 4 · 14-7 Classify Polygons | `/g4/14-7/` | 4147 |
+| Grade 4 · 14-8 Classify Triangles | `/g4/14-8/` | 4148 |
+| Grade 4 · 14-9 Understand Line Symmetry | `/g4/14-9/` | 4149 |
+| Grade 4 · 14-10 Draw Lines of Symmetry | `/g4/14-10/` | 4410 |
 
 - Home page `/` has a Topic 3 / Topic 5 switch (`/?topic=5` opens Topic 5), lists the lessons and has the **Join with PIN** box (it works for every topic).
 - `/qr/` shows printable QR posters (`/qr/?topic=5` for one topic) (QR codes are generated in the browser, so they always match the live address).
@@ -34,4 +77,4 @@ Topic 3 (Lessons 3-1 to 3-6) and Topic 5 (Lessons 5-1 to 5-10).
 Plain static site, no build step. Deploy on Vercel with Framework Preset **Other**.
 
 
-Grade 4 lessons (Reveal Math) use ids like `g4/8-1` in `assets/lessons-g4u8.js` and live under `/g4/`. Home and QR pages take `?topic=4-8` (grade-topic); old `?topic=5` links mean Grade 6.
+Grade 4 lessons (Reveal Math) use ids like `g4/8-1` in `assets/lessons-g4u8.js` and live under `/g4/`. Home and QR pages take `?topic=4-8` … `?topic=4-14` (grade-unit). PINs are 4 + unit + lesson; lessons 13-10, 13-11 and 14-10 use 4310, 4311 and 4410; old `?topic=5` links mean Grade 6.
