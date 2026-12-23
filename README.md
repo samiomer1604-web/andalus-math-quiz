@@ -54,6 +54,17 @@ Topic 3 (Lessons 3-1 to 3-6) and Topic 5 (Lessons 5-1 to 5-10).
 | Grade 3 · 11-3 Determine an Unknown Side Length | `/g3/11-3/` | 3113 |
 | Grade 3 · 11-4 Solve Problems Involving Area and Perimeter | `/g3/11-4/` | 3114 |
 | Grade 3 · 11-5 Solve Problems Involving Measurement | `/g3/11-5/` | 3115 |
+| Grade 3 · 12-1 Measure Liquid Volume | `/g3/12-1/` | 3121 |
+| Grade 3 · 12-2 Estimate and Solve Problems with Liquid Volume | `/g3/12-2/` | 3122 |
+| Grade 3 · 12-3 Measure Mass | `/g3/12-3/` | 3123 |
+| Grade 3 · 12-4 Estimate and Solve Problems with Mass | `/g3/12-4/` | 3124 |
+| Grade 3 · 12-5 Tell Time to the Nearest Minute | `/g3/12-5/` | 3125 |
+| Grade 3 · 12-6 Solve Problems Involving Time | `/g3/12-6/` | 3126 |
+| Grade 3 · 12-7 Understand Scaled Picture Graphs | `/g3/12-7/` | 3127 |
+| Grade 3 · 12-8 Understand Scaled Bar Graphs | `/g3/12-8/` | 3128 |
+| Grade 3 · 12-9 Solve Problems Involving Scaled Graphs | `/g3/12-9/` | 3129 |
+| Grade 3 · 12-10 Measure to Halves or Fourths of an Inch | `/g3/12-10/` | 3210 |
+| Grade 3 · 12-11 Show Measurement Data on a Line Plot | `/g3/12-11/` | 3211 |
 | Grade 4 · 8-1 Equivalent Fractions | `/g4/8-1/` | 4081 |
 | Grade 4 · 8-2 Generate Equivalent Fractions Using Models | `/g4/8-2/` | 4082 |
 | Grade 4 · 8-3 Generate Equivalent Fractions Using Number Lines | `/g4/8-3/` | 4083 |
