@@ -1,5 +1,5 @@
 /* Grade 3 picture helpers for Math Quest questions (Units 8–13). Each returns HTML with a small inline SVG.
-   window.G3 = { bar, pie, nl, dots, groups, clock, rect, poly, svg } */
+   window.G3 = { bar, pie, nl, dots, groups, clock, rect, poly, svg, tri, lp, coord }; lp and coord are used by Grade 5 */
 (function () {
   const SH = "#2bb3a3", LN = "#1d2346", PK = "#ff5c8a", FONT = 'font-family="Nunito,Arial"';
   const svg = (w, h, body, scale = 1.6) =>
@@ -116,5 +116,32 @@
       [[70, 54, top], [34, 104, l], [106, 104, r]].map(([x, y, t]) => t === "?" ? `<circle cx="${x}" cy="${y - 6}" r="12" fill="#fff"/>` + txt(x, y, "?", { size: 17, fill: "#1f8fa6", weight: 900 }) : txt(x, y, t, { size: 20, fill: "#fff", weight: 900 })).join("");
     return svg(140, 124, b, 1.1);
   };
-  window.G3 = { svg, bar, pie, nl, dots, groups, clock, rect, poly, tri };
+  /* line plot (Grade 5): labels like ["4 1/4", "4 1/2", …], counts = number of Xs above each label */
+  const lp = (labels, counts, o = {}) => {
+    const step = o.step || 46, W = labels.length * step + 20, top = Math.max(...counts, 1) * 15 + 8, y0 = top + 6;
+    let b = `<line x1="6" y1="${y0}" x2="${W - 6}" y2="${y0}" stroke="${LN}" stroke-width="2"/>`;
+    labels.forEach((l, i) => {
+      const x = 16 + i * step + step / 2 - 6;
+      b += `<line x1="${x}" y1="${y0 - 5}" x2="${x}" y2="${y0 + 5}" stroke="${LN}" stroke-width="2"/>`;
+      const m = String(l).match(/^(?:(\d+) )?(\d+)\/(\d+)$/);
+      if (m) b += (m[1] ? txt(x - 9, y0 + 25, m[1], { size: 13 }) : "") + fr(m[1] ? x + 5 : x, y0 + 18, m[2], m[3], 10);
+      else b += txt(x, y0 + 22, l, { size: 13 });
+      for (let k = 0; k < counts[i]; k++) b += txt(x, y0 - 8 - k * 15, "✕", { size: 13, fill: PK, weight: 900 });
+    });
+    if (o.title) b += txt(W / 2, y0 + 48, o.title, { size: 12 });
+    return svg(W, y0 + (o.title ? 56 : 42), b, o.scale || 1.25);
+  };
+  /* coordinate grid (Grade 5): n×n first quadrant, pts = [[x, y, "A"], …] */
+  const coord = (n, pts = [], o = {}) => {
+    const c = o.cell || 24, P = 26, T = 24, S = n * c; let b = "";
+    for (let i = 0; i <= n; i++) {
+      b += `<line x1="${P + i * c}" y1="${T}" x2="${P + i * c}" y2="${T + S}" stroke="#cfd6e4" stroke-width="1"/><line x1="${P}" y1="${T + i * c}" x2="${P + S}" y2="${T + i * c}" stroke="#cfd6e4" stroke-width="1"/>`;
+      b += txt(P + i * c, T + S + 16, i, { size: 11 }) + (i ? txt(P - 10, T + S - i * c + 4, i, { size: 11 }) : "");
+    }
+    b += `<line x1="${P}" y1="${T + S}" x2="${P + S + 8}" y2="${T + S}" stroke="${LN}" stroke-width="2"/><line x1="${P}" y1="${T + S}" x2="${P}" y2="${T - 8}" stroke="${LN}" stroke-width="2"/>`;
+    b += txt(P + S + 15, T + S + 4, "x", { size: 13 }) + txt(P, T - 12, "y", { size: 13 });
+    pts.forEach(([x, y, l]) => { b += `<circle cx="${P + x * c}" cy="${T + S - y * c}" r="5" fill="${PK}"/>` + (l ? txt(P + x * c + 10, T + S - y * c - 8, l, { size: 13, fill: PK, weight: 900 }) : ""); });
+    return svg(P + S + 26, T + S + 24, b, o.scale || 1.35);
+  };
+  window.G3 = { svg, bar, pie, nl, dots, groups, clock, rect, poly, tri, lp, coord };
 })();
