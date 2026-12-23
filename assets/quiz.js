@@ -38,7 +38,7 @@
             <div class="rule"><b>+10</b><span>points per correct answer (+5 if you use a ${L.questions[0].m ? "mini-lesson" : "hint"})</span></div>
             <div class="rule"><b>⭐⭐⭐</b><span>score 90% or more for 3 stars</span></div>
           </div>
-          <label class="field" for="sname">What's your name?</label>
+          <label class="field" for="sname">What's your name? <small style="font-weight:600;opacity:.7">(full name and class: your score goes to your teacher)</small></label>
           <div class="name-row">
             <input id="sname" placeholder="Type your name" maxlength="30" value="${(saved.name || "").replace(/"/g, "&quot;")}">
             <select id="sclass" aria-label="Class">
@@ -197,6 +197,13 @@
       const prev = JSON.parse(localStorage.getItem("mq-best-" + id) || "null");
       if (!prev || pct > prev.pct) localStorage.setItem("mq-best-" + id, JSON.stringify({ pct, stars }));
     } catch (e) {}
+    /* send the score to the teacher's gradebook (matched privately to the class list; nothing is read back) */
+    if (state.name && state.cls && !location.hostname.match(/^(localhost|127\.)/)) {
+      try {
+        fetch("https://math-department-platform.vercel.app/api/records", { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "submit", grade: L.grade || 6, cls: state.cls, name: state.name, lesson: L.num, pct }) }).catch(() => {});
+      } catch (e) {}
+    }
     const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
     const C = 2 * Math.PI * 78;
     app.innerHTML = `
