@@ -98,16 +98,17 @@
   };
   /* polygon from points [[x,y],…] (0–100 box) with optional side labels placed at edge midpoints */
   const poly = (pts, labels = [], o = {}) => {
-    const sc = o.scale || 1.4, P = pts.map(([px, py]) => [20 + px * sc, 16 + py * sc]);
+    const sc = o.scale || 1.4, P = pts.map(([px, py]) => [30 + px * sc, 26 + py * sc]);
     let b = `<polygon points="${P.map((p) => p.join(",")).join(" ")}" fill="${o.fill || "#e6f7f5"}" stroke="${LN}" stroke-width="2.5" stroke-linejoin="round"/>`;
-    const cx = P.reduce((a, p) => a + p[0], 0) / P.length, cy = P.reduce((a, p) => a + p[1], 0) / P.length;
+    const area2 = P.reduce((a, p, i) => { const q = P[(i + 1) % P.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0), sgn = area2 > 0 ? 1 : -1;
     labels.forEach((t, i) => {
       if (!t) return;
-      const a = P[i], c = P[(i + 1) % P.length], mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2, dx = mx - cx, dy = my - cy, dl = Math.hypot(dx, dy) || 1;
-      b += txt(mx + (dx / dl) * 16, my + (dy / dl) * 16 + 4, t, { size: 12 });
+      const a = P[i], c = P[(i + 1) % P.length], mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2, ex = c[0] - a[0], ey = c[1] - a[1], el = Math.hypot(ex, ey) || 1;
+      const nx = (ey / el) * sgn, ny = (-ex / el) * sgn;
+      b += txt(mx + nx * 15 + (Math.abs(nx) > 0.5 ? nx * 6 : 0), my + ny * 13 + 4, t, { size: 12 });
     });
     const maxX = Math.max(...P.map((p) => p[0])), maxY = Math.max(...P.map((p) => p[1]));
-    return svg(maxX + 40, maxY + 32, b, 1.2);
+    return svg(maxX + 46, maxY + 34, b, 1.2);
   };
   /* fact triangle: product on top, factors at the bottom corners ("?" for unknown) */
   const tri = (top, l, r) => {

@@ -65,6 +65,10 @@ Topic 3 (Lessons 3-1 to 3-6) and Topic 5 (Lessons 5-1 to 5-10).
 | Grade 3 · 12-9 Solve Problems Involving Scaled Graphs | `/g3/12-9/` | 3129 |
 | Grade 3 · 12-10 Measure to Halves or Fourths of an Inch | `/g3/12-10/` | 3210 |
 | Grade 3 · 12-11 Show Measurement Data on a Line Plot | `/g3/12-11/` | 3211 |
+| Grade 3 · 13-1 Describe and Classify Polygons | `/g3/13-1/` | 3131 |
+| Grade 3 · 13-2 Describe Quadrilaterals | `/g3/13-2/` | 3132 |
+| Grade 3 · 13-3 Classify Quadrilaterals | `/g3/13-3/` | 3133 |
+| Grade 3 · 13-4 Draw Quadrilaterals with Specific Attributes | `/g3/13-4/` | 3134 |
 | Grade 4 · 8-1 Equivalent Fractions | `/g4/8-1/` | 4081 |
 | Grade 4 · 8-2 Generate Equivalent Fractions Using Models | `/g4/8-2/` | 4082 |
 | Grade 4 · 8-3 Generate Equivalent Fractions Using Number Lines | `/g4/8-3/` | 4083 |
