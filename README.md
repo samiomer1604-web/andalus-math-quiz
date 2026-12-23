@@ -34,6 +34,15 @@ Topic 3 (Lessons 3-1 to 3-6) and Topic 5 (Lessons 5-1 to 5-10).
 | Grade 3 · 8-5 Compare Fractions with the Same Denominator | `/g3/8-5/` | 3085 |
 | Grade 3 · 8-6 Compare Fractions with the Same Numerator | `/g3/8-6/` | 3086 |
 | Grade 3 · 8-7 Compare Fractions | `/g3/8-7/` | 3087 |
+| Grade 3 · 9-1 Use Multiplication to Solve Division Equations | `/g3/9-1/` | 3091 |
+| Grade 3 · 9-2 Divide by 2 | `/g3/9-2/` | 3092 |
+| Grade 3 · 9-3 Divide by 5 and 10 | `/g3/9-3/` | 3093 |
+| Grade 3 · 9-4 Understand Division with 1 and 0 | `/g3/9-4/` | 3094 |
+| Grade 3 · 9-5 Divide by 3 and 6 | `/g3/9-5/` | 3095 |
+| Grade 3 · 9-6 Divide by 4 and 8 | `/g3/9-6/` | 3096 |
+| Grade 3 · 9-7 Divide by 9 | `/g3/9-7/` | 3097 |
+| Grade 3 · 9-8 Divide by 7 | `/g3/9-8/` | 3098 |
+| Grade 3 · 9-9 Multiply and Divide Fluently within 100 | `/g3/9-9/` | 3099 |
 | Grade 4 · 8-1 Equivalent Fractions | `/g4/8-1/` | 4081 |
 | Grade 4 · 8-2 Generate Equivalent Fractions Using Models | `/g4/8-2/` | 4082 |
 | Grade 4 · 8-3 Generate Equivalent Fractions Using Number Lines | `/g4/8-3/` | 4083 |

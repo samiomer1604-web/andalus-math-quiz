@@ -109,5 +109,11 @@
     const maxX = Math.max(...P.map((p) => p[0])), maxY = Math.max(...P.map((p) => p[1]));
     return svg(maxX + 40, maxY + 32, b, 1.2);
   };
-  window.G3 = { svg, bar, pie, nl, dots, groups, clock, rect, poly };
+  /* fact triangle: product on top, factors at the bottom corners ("?" for unknown) */
+  const tri = (top, l, r) => {
+    const b = `<path d="M70 6 L134 112 Q136 118 128 118 L12 118 Q4 118 6 112 Z" fill="#1f8fa6" stroke="#14607a" stroke-width="2" stroke-linejoin="round"/>` +
+      [[70, 54, top], [34, 104, l], [106, 104, r]].map(([x, y, t]) => t === "?" ? `<circle cx="${x}" cy="${y - 6}" r="12" fill="#fff"/>` + txt(x, y, "?", { size: 17, fill: "#1f8fa6", weight: 900 }) : txt(x, y, t, { size: 20, fill: "#fff", weight: 900 })).join("");
+    return svg(140, 124, b, 1.1);
+  };
+  window.G3 = { svg, bar, pie, nl, dots, groups, clock, rect, poly, tri };
 })();
