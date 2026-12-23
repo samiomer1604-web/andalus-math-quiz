@@ -49,6 +49,11 @@ Topic 3 (Lessons 3-1 to 3-6) and Topic 5 (Lessons 5-1 to 5-10).
 | Grade 3 · 10-4 Two-Step Problems Involving Multiplication and Division | `/g3/10-4/` | 3104 |
 | Grade 3 · 10-5 Solve Two-Step Problems | `/g3/10-5/` | 3105 |
 | Grade 3 · 10-6 Explain the Reasonableness of a Solution | `/g3/10-6/` | 3106 |
+| Grade 3 · 11-1 Understand Perimeter | `/g3/11-1/` | 3111 |
+| Grade 3 · 11-2 Determine Perimeter of Figures | `/g3/11-2/` | 3112 |
+| Grade 3 · 11-3 Determine an Unknown Side Length | `/g3/11-3/` | 3113 |
+| Grade 3 · 11-4 Solve Problems Involving Area and Perimeter | `/g3/11-4/` | 3114 |
+| Grade 3 · 11-5 Solve Problems Involving Measurement | `/g3/11-5/` | 3115 |
 | Grade 4 · 8-1 Equivalent Fractions | `/g4/8-1/` | 4081 |
 | Grade 4 · 8-2 Generate Equivalent Fractions Using Models | `/g4/8-2/` | 4082 |
 | Grade 4 · 8-3 Generate Equivalent Fractions Using Number Lines | `/g4/8-3/` | 4083 |
