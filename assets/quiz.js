@@ -67,7 +67,7 @@
     state = {
       name, cls, i: 0, score: 0, streak: 0, bestStreak: 0, hints: 0, t0: Date.now(),
       qs: L.questions.map((q, k) => {
-        const order = shuffle([0, 1, 2, 3]);
+        const order = shuffle(q.c.map((_, i) => i));
         return { ...q, k, order, answer: order.indexOf(0), picked: null, hinted: false };
       })
     };

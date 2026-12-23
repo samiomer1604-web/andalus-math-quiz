@@ -21,6 +21,8 @@
 <script src="assets/lessons-g4u13.js"></script>
 <script src="assets/lessons-g4u14.js"></script>
 <script src="assets/lessons-g3u7.js"></script>
+<script src="assets/g3kit.js"></script>
+<script src="assets/lessons-g3u8.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -101,7 +103,8 @@ const TOPICS = {
   "4-12": { grade: 4, label: "Grade 4 · Unit 12", name: "Decimal Fractions", sym: "0.1", book: "Reveal Math" },
   "4-13": { grade: 4, label: "Grade 4 · Unit 13", name: "Units of Measurement and Data", sym: "📐", book: "Reveal Math" },
   "4-14": { grade: 4, label: "Grade 4 · Unit 14", name: "Geometric Figures", sym: "△", book: "Reveal Math" },
-  "3-7": { grade: 3, label: "Grade 3 · Unit 7", name: "Fractions", sym: "½", book: "Reveal Math" }
+  "3-7": { grade: 3, label: "Grade 3 · Unit 7", name: "Fractions", sym: "½", book: "Reveal Math" },
+  "3-8": { grade: 3, label: "Grade 3 · Unit 8", name: "Fraction Equivalence and Comparison", sym: "=", book: "Reveal Math" }
 };
 const topicOf = (id) => (LESSONS[id].grade || 6) + "-" + (LESSONS[id].topic || Number(id.split("-")[0]));
 const topicIds = Object.keys(TOPICS);

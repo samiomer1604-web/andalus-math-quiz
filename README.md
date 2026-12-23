@@ -27,6 +27,13 @@ Topic 3 (Lessons 3-1 to 3-6) and Topic 5 (Lessons 5-1 to 5-10).
 | Grade 3 · 7-4 Represent One Whole as a Fraction | `/g3/7-4/` | 3074 |
 | Grade 3 · 7-5 Represent Whole Numbers as Fractions | `/g3/7-5/` | 3075 |
 | Grade 3 · 7-6 Represent a Fraction Greater Than One on a Number Line | `/g3/7-6/` | 3076 |
+| Grade 3 · 8-1 Understand Equivalent Fractions | `/g3/8-1/` | 3081 |
+| Grade 3 · 8-2 Represent Equivalent Fractions | `/g3/8-2/` | 3082 |
+| Grade 3 · 8-3 Represent Equivalent Fractions on a Number Line | `/g3/8-3/` | 3083 |
+| Grade 3 · 8-4 Understand Fractions of Different Wholes | `/g3/8-4/` | 3084 |
+| Grade 3 · 8-5 Compare Fractions with the Same Denominator | `/g3/8-5/` | 3085 |
+| Grade 3 · 8-6 Compare Fractions with the Same Numerator | `/g3/8-6/` | 3086 |
+| Grade 3 · 8-7 Compare Fractions | `/g3/8-7/` | 3087 |
 | Grade 4 · 8-1 Equivalent Fractions | `/g4/8-1/` | 4081 |
 | Grade 4 · 8-2 Generate Equivalent Fractions Using Models | `/g4/8-2/` | 4082 |
 | Grade 4 · 8-3 Generate Equivalent Fractions Using Number Lines | `/g4/8-3/` | 4083 |
