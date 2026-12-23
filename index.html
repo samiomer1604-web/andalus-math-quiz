@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grade 6 Math Quest · enVision Mathematics</title>
-<meta name="description" content="Grade 6 maths revision quizzes for enVision Mathematics: Topic 3 (numeric and algebraic expressions) and Topic 5 (ratio and rate).">
+<title>Math Quest · Math Department</title>
+<meta name="description" content="Maths revision quizzes: Grade 6 (enVision Mathematics Topics 3 and 5) and Grade 4 (Reveal Math Unit 8).">
 <meta name="theme-color" content="#14213d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2314213d'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%23ffb347' font-family='Arial' font-weight='900'>x²</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
@@ -13,11 +13,12 @@
 <script src="assets/lessons.js"></script>
 <script src="assets/lessons-t5a.js"></script>
 <script src="assets/lessons-t5b.js"></script>
+<script src="assets/lessons-g4u8.js"></script>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><div class="dot">∑</div><div>GRADE 6 MATHEMATICS<br><span style="font-weight:700">Math Department</span></div></div>
+    <div class="brand"><div class="dot">∑</div><div id="brandGrade">GRADE 6 MATHEMATICS<br><span style="font-weight:700">Math Department</span></div></div>
     <a class="btn small no-print" href="qr/">🖨️ QR posters</a>
   </div>
 
@@ -84,33 +85,36 @@
 <script>
 const grid = document.getElementById("lessonGrid");
 const TOPICS = {
-  3: { name: "Numeric &amp; Algebraic Expressions", sym: "x³", vol: "Volume 1" },
-  5: { name: "Understand and Use Ratio and Rate", sym: "3:4", vol: "Volume 1" }
+  "6-3": { grade: 6, label: "Grade 6 · Topic 3", name: "Numeric &amp; Algebraic Expressions", sym: "x³", book: "enVision Mathematics" },
+  "6-5": { grade: 6, label: "Grade 6 · Topic 5", name: "Understand and Use Ratio and Rate", sym: "3:4", book: "enVision Mathematics" },
+  "4-8": { grade: 4, label: "Grade 4 · Unit 8", name: "Fraction Equivalence", sym: "¾", book: "Reveal Math" }
 };
-const topicOf = (id) => LESSONS[id].topic || Number(id.split("-")[0]);
-const topicIds = Object.keys(TOPICS).map(Number);
-let topic = Number(new URLSearchParams(location.search).get("topic"));
-if (!TOPICS[topic]) { try { topic = Number(localStorage.getItem("mq-topic")); } catch (e) {} }
-if (!TOPICS[topic]) topic = topicIds[topicIds.length - 1];
+const topicOf = (id) => (LESSONS[id].grade || 6) + "-" + (LESSONS[id].topic || Number(id.split("-")[0]));
+const topicIds = Object.keys(TOPICS);
+const norm = (v) => (v && !String(v).includes("-") ? "6-" + v : v);   // old links: ?topic=5 means Grade 6 Topic 5
+let topic = norm(new URLSearchParams(location.search).get("topic"));
+if (!TOPICS[topic]) { try { topic = norm(localStorage.getItem("mq-topic")); } catch (e) {} }
+if (!TOPICS[topic]) topic = "6-5";
 
 const tabs = document.getElementById("topicTabs");
-tabs.innerHTML = topicIds.map((t) => `<button class="btn topic-tab" type="button" role="tab" data-topic="${t}">Topic ${t}<span>${TOPICS[t].name}</span></button>`).join("");
-tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-topic]"); if (b) showTopic(Number(b.dataset.topic)); });
+tabs.innerHTML = topicIds.map((t) => `<button class="btn topic-tab" type="button" role="tab" data-topic="${t}">${TOPICS[t].label}<span>${TOPICS[t].name}</span></button>`).join("");
+tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-topic]"); if (b) showTopic(b.dataset.topic); });
 
 function showTopic(t) {
   topic = t;
   try { localStorage.setItem("mq-topic", t); } catch (e) {}
-  tabs.querySelectorAll(".topic-tab").forEach((b) => { const on = Number(b.dataset.topic) === t; b.classList.toggle("primary", on); b.setAttribute("aria-selected", on); });
+  tabs.querySelectorAll(".topic-tab").forEach((b) => { const on = b.dataset.topic === t; b.classList.toggle("primary", on); b.setAttribute("aria-selected", on); });
   const T = TOPICS[t], ids = Object.keys(LESSONS).filter((id) => topicOf(id) === t);
-  document.getElementById("heroTag").textContent = `TOPIC ${t} · enVision Mathematics`;
+  document.getElementById("heroTag").textContent = `${T.label.toUpperCase()} · ${T.book}`;
+  document.getElementById("brandGrade").firstChild.textContent = `GRADE ${T.grade} MATHEMATICS`;
   document.getElementById("heroName").innerHTML = T.name;
   document.getElementById("heroSym").textContent = T.sym;
   document.getElementById("nLessons").textContent = `📚 ${ids.length} lessons`;
   document.getElementById("nQuestions").textContent = `❓ ${ids.reduce((n, k) => n + LESSONS[k].questions.length, 0)} questions`;
-  document.getElementById("lessonRange").textContent = `Topic ${t} · Lessons ${ids[0]} to ${ids[ids.length - 1]} · 15 multiple-choice questions each`;
+  document.getElementById("lessonRange").textContent = `${T.label} · Lessons ${LESSONS[ids[0]].num} to ${LESSONS[ids[ids.length - 1]].num} · 15 multiple-choice questions each`;
   document.getElementById("qrLink").href = `qr/?topic=${t}`;
-  document.getElementById("foot").textContent = `Grade 6 Mathematics · Topic ${t} revision · Questions based on enVision Mathematics Grade 6`;
-  document.title = `Grade 6 Math Quest · Topic ${t}: ${T.name.replace("&amp;", "&")}`;
+  document.getElementById("foot").textContent = `${T.label} revision · Questions based on ${T.book} Grade ${T.grade}`;
+  document.title = `Grade ${T.grade} Math Quest · ${T.label.replace(/^Grade \d+ · /, "")}: ${T.name.replace("&amp;", "&")}`;
   const u = new URL(location.href); u.searchParams.set("topic", t); history.replaceState(null, "", u);
   grid.innerHTML = "";
   ids.forEach((id) => {

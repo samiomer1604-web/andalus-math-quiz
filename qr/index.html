@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QR Posters · Grade 6 Math Quest</title>
+<title>QR Posters · Math Quest</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/common.js"></script>
 <script src="../assets/qr.js"></script>
 <script src="../assets/lessons.js"></script>
 <script src="../assets/lessons-t5a.js"></script>
 <script src="../assets/lessons-t5b.js"></script>
+<script src="../assets/lessons-g4u8.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -17,7 +18,7 @@
     <div class="brand"><a class="icon-btn" href="../" aria-label="All lessons">🏠</a><div>TEACHER CORNER<br><span style="font-weight:700">QR codes &amp; PINs</span></div></div>
     <button class="btn primary" onclick="print()">🖨️ Print posters</button>
   </div>
-  <h1 style="font-size:40px;margin-top:22px">📱 Scan to join · Grade 6 Math Quest</h1>
+  <h1 style="font-size:40px;margin-top:22px">📱 Scan to join · Math Quest</h1>
   <p style="font-weight:700;color:var(--ink-2);margin:6px 0 0">Students scan the code with a phone or tablet camera, or go to the website and type the PIN.</p>
   <div class="qr-topics no-print" id="qrTopics"></div>
   <div class="posters" id="posters"></div>
@@ -29,16 +30,17 @@
 </div>
 <script>
 const box = document.getElementById("posters");
-const topicOf = (id) => LESSONS[id].topic || Number(id.split("-")[0]);
+const topicOf = (id) => (LESSONS[id].grade || 6) + "-" + (LESSONS[id].topic || Number(id.split("-")[0]));
+const tname = (k) => { const [g, t] = k.split("-"); return `Grade ${g} · ${g === "6" ? "Topic" : "Unit"} ${t}`; };
 const topics = [...new Set(Object.keys(LESSONS).map(topicOf))];
-let topic = Number(new URLSearchParams(location.search).get("topic"));
-if (!topics.includes(topic)) topic = 0; // 0 = all topics
+let topic = new URLSearchParams(location.search).get("topic"); if (topic && !topic.includes("-")) topic = "6-" + topic;
+if (!topics.includes(topic)) topic = ""; // "" = all topics
 const bar = document.getElementById("qrTopics");
-bar.innerHTML = [0, ...topics].map((t) => `<button class="btn small" type="button" data-t="${t}">${t ? "Topic " + t : "All topics"}</button>`).join("");
-bar.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) draw(Number(b.dataset.t)); });
+bar.innerHTML = ["", ...topics].map((t) => `<button class="btn small" type="button" data-t="${t}">${t ? tname(t) : "All"}</button>`).join("");
+bar.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) draw(b.dataset.t); });
 function draw(t) {
   topic = t;
-  bar.querySelectorAll("[data-t]").forEach((b) => b.classList.toggle("primary", Number(b.dataset.t) === t));
+  bar.querySelectorAll("[data-t]").forEach((b) => b.classList.toggle("primary", b.dataset.t === t));
   const u = new URL(location.href); if (t) u.searchParams.set("topic", t); else u.searchParams.delete("topic"); history.replaceState(null, "", u);
   box.innerHTML = "";
   Object.entries(LESSONS).filter(([id]) => !t || topicOf(id) === t).forEach(([id, L]) => {
@@ -47,7 +49,7 @@ function draw(t) {
     el.className = "card poster";
     applyTheme(el, L.theme);
     el.innerHTML = `
-    <div class="ptitle"><div style="font-weight:800">${L.icon} TOPIC ${topicOf(id)} · LESSON ${L.num}</div><h3>${L.title}</h3></div>
+    <div class="ptitle"><div style="font-weight:800">${L.icon} ${tname(topicOf(id)).toUpperCase()} · LESSON ${L.num}</div><h3>${L.title}</h3></div>
     <div class="qr-frame">${QR.svg(url, { color: "#14213d" })}</div>
     <div style="font-weight:800;color:var(--ink-2)">PIN</div>
     <div class="big-pin" style="font-size:44px">${L.pin}</div>

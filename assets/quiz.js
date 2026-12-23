@@ -3,7 +3,7 @@
   const id = document.body.dataset.lesson;
   const L = LESSONS[id];
   applyTheme(document.documentElement, L.theme);
-  document.title = `Lesson ${L.num}: ${L.title} · Grade 6 Math Quest`;
+  document.title = `Lesson ${L.num}: ${L.title} · Grade ${L.grade || 6} Math Quest`;
 
   const $ = (s) => document.querySelector(s);
   const app = $("#app");
@@ -43,7 +43,7 @@
             <input id="sname" placeholder="Type your name" maxlength="30" value="${(saved.name || "").replace(/"/g, "&quot;")}">
             <select id="sclass" aria-label="Class">
               <option value="">Class</option>
-              ${["6.1", "6.2", "6.3", "6.4", "6.5", "6.6"].map((c) => `<option ${saved.cls === c ? "selected" : ""}>${c}</option>`).join("")}
+              ${({ 4: ["4.1", "4.2", "4.3", "4.4", "4.5"] }[L.grade] || ["6.1", "6.2", "6.3", "6.4", "6.5", "6.6"]).map((c) => `<option ${saved.cls === c ? "selected" : ""}>${c}</option>`).join("")}
             </select>
           </div>
           <div class="start-row">
@@ -225,8 +225,8 @@
         </div>
         <div class="btns">
           <button class="btn primary" id="again">🔁 Try again</button>
-          <a class="btn" href="${SITE_ROOT}">🏠 All lessons</a>
-          ${nextLesson() ? `<a class="btn dark" href="${lessonUrl(nextLesson())}">Next: Lesson ${nextLesson()} →</a>` : ""}
+          <a class="btn" href="${SITE_ROOT}?topic=${(L.grade || 6) + "-" + (L.topic || id.split("-")[0])}">🏠 All lessons</a>
+          ${nextLesson() ? `<a class="btn dark" href="${lessonUrl(nextLesson())}">Next: Lesson ${LESSONS[nextLesson()].num} →</a>` : ""}
         </div>
         <div class="review">
           <h3>📝 Review your answers</h3>
@@ -250,7 +250,8 @@
   }
 
   function nextLesson() {
-    const ids = Object.keys(LESSONS);
+    const same = (k) => (LESSONS[k].grade || 6) === (L.grade || 6);
+    const ids = Object.keys(LESSONS).filter(same);
     return ids[ids.indexOf(id) + 1];
   }
   function escapeHtml(s) { return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }

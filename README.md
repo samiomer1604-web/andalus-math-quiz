@@ -21,9 +21,17 @@ Topic 3 (Lessons 3-1 to 3-6) and Topic 5 (Lessons 5-1 to 5-10).
 | 5-8 Ratio Reasoning: Convert Customary Units | `/5-8/` | 6058 |
 | 5-9 Ratio Reasoning: Convert Metric Units | `/5-9/` | 6059 |
 | 5-10 Relate Customary and Metric Units | `/5-10/` | 6510 |
+| Grade 4 · 8-1 Equivalent Fractions | `/g4/8-1/` | 4081 |
+| Grade 4 · 8-2 Generate Equivalent Fractions Using Models | `/g4/8-2/` | 4082 |
+| Grade 4 · 8-3 Generate Equivalent Fractions Using Number Lines | `/g4/8-3/` | 4083 |
+| Grade 4 · 8-4 Compare Fractions Using Benchmarks | `/g4/8-4/` | 4084 |
+| Grade 4 · 8-5 Other Ways to Compare Fractions | `/g4/8-5/` | 4085 |
 
 - Home page `/` has a Topic 3 / Topic 5 switch (`/?topic=5` opens Topic 5), lists the lessons and has the **Join with PIN** box (it works for every topic).
 - `/qr/` shows printable QR posters (`/qr/?topic=5` for one topic) (QR codes are generated in the browser, so they always match the live address).
 - Questions live in `assets/lessons.js` (Topic 3) and `assets/lessons-t5a.js`, `assets/lessons-t5b.js` (Topic 5). Each lesson page loads all three files. The **first** choice of each question is the correct one; choices are shuffled on screen.
 
 Plain static site, no build step. Deploy on Vercel with Framework Preset **Other**.
+
+
+Grade 4 lessons (Reveal Math) use ids like `g4/8-1` in `assets/lessons-g4u8.js` and live under `/g4/`. Home and QR pages take `?topic=4-8` (grade-topic); old `?topic=5` links mean Grade 6.
