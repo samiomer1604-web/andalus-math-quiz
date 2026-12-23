@@ -43,7 +43,7 @@
             <input id="sname" placeholder="Type your name" maxlength="30" value="${(saved.name || "").replace(/"/g, "&quot;")}">
             <select id="sclass" aria-label="Class">
               <option value="">Class</option>
-              ${({ 3: ["3.1", "3.2", "3.3", "3.4"], 4: ["4.1", "4.2", "4.3", "4.4", "4.5"] }[L.grade] || ["6.1", "6.2", "6.3", "6.4", "6.5", "6.6"]).map((c) => `<option ${saved.cls === c ? "selected" : ""}>${c}</option>`).join("")}
+              ${({ 3: ["3.1", "3.2", "3.3", "3.4"], 4: ["4.1", "4.2", "4.3", "4.4", "4.5"], 5: ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7"] }[L.grade] || ["6.1", "6.2", "6.3", "6.4", "6.5"]).map((c) => `<option ${saved.cls === c ? "selected" : ""}>${c}</option>`).join("")}
             </select>
           </div>
           <div class="start-row">

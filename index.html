@@ -28,6 +28,8 @@
 <script src="assets/lessons-g3u11.js"></script>
 <script src="assets/lessons-g3u12.js"></script>
 <script src="assets/lessons-g3u13.js"></script>
+<script src="assets/lessons-g5u8.js"></script>
+<script src="assets/lessons-g5u9.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -114,7 +116,9 @@ const TOPICS = {
   "3-10": { grade: 3, label: "Grade 3 · Unit 10", name: "Use Properties and Strategies to Multiply and Divide", sym: "×÷", book: "Reveal Math" },
   "3-11": { grade: 3, label: "Grade 3 · Unit 11", name: "Perimeter", sym: "▭", book: "Reveal Math" },
   "3-12": { grade: 3, label: "Grade 3 · Unit 12", name: "Measurement and Data", sym: "⏱", book: "Reveal Math" },
-  "3-13": { grade: 3, label: "Grade 3 · Unit 13", name: "Describe and Analyze 2-Dimensional Shapes", sym: "⬠", book: "Reveal Math" }
+  "3-13": { grade: 3, label: "Grade 3 · Unit 13", name: "Describe and Analyze 2-Dimensional Shapes", sym: "⬠", book: "Reveal Math" },
+  "5-8": { grade: 5, label: "Grade 5 · Unit 8", name: "Divide Decimals", sym: "÷", book: "Reveal Math" },
+  "5-9": { grade: 5, label: "Grade 5 · Unit 9", name: "Add and Subtract Fractions", sym: "+", book: "Reveal Math" }
 };
 const topicOf = (id) => (LESSONS[id].grade || 6) + "-" + (LESSONS[id].topic || Number(id.split("-")[0]));
 const topicIds = Object.keys(TOPICS);
