@@ -15,6 +15,7 @@
 <script src="assets/lessons-t5b.js"></script>
 <script src="assets/lessons-g4u8.js"></script>
 <script src="assets/lessons-g4u9.js"></script>
+<script src="assets/lessons-g4u10.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -89,7 +90,8 @@ const TOPICS = {
   "6-3": { grade: 6, label: "Grade 6 · Topic 3", name: "Numeric &amp; Algebraic Expressions", sym: "x³", book: "enVision Mathematics" },
   "6-5": { grade: 6, label: "Grade 6 · Topic 5", name: "Understand and Use Ratio and Rate", sym: "3:4", book: "enVision Mathematics" },
   "4-8": { grade: 4, label: "Grade 4 · Unit 8", name: "Fraction Equivalence", sym: "¾", book: "Reveal Math" },
-  "4-9": { grade: 4, label: "Grade 4 · Unit 9", name: "Add and Subtract Fractions", sym: "+", book: "Reveal Math" }
+  "4-9": { grade: 4, label: "Grade 4 · Unit 9", name: "Add and Subtract Fractions", sym: "+", book: "Reveal Math" },
+  "4-10": { grade: 4, label: "Grade 4 · Unit 10", name: "Add and Subtract Mixed Numbers", sym: "1½", book: "Reveal Math" }
 };
 const topicOf = (id) => (LESSONS[id].grade || 6) + "-" + (LESSONS[id].topic || Number(id.split("-")[0]));
 const topicIds = Object.keys(TOPICS);
