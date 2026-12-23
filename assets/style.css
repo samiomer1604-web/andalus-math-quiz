@@ -329,3 +329,9 @@ label.field { display: block; font-weight: 800; margin-bottom: 8px; }
 .topic-tab span { font-size: 13px; font-weight: 700; opacity: .8; }
 .qr-topics { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 0; }
 @media print { .topic-tabs, .qr-topics { display: none; } }
+
+/* question pictures (Grade 3 fractions) */
+.qfig { margin: 12px 0 2px; }
+.qfig svg { display: block; }
+.review .qfig, .q .qfig { margin: 6px 0; transform-origin: left top; }
+.brand .brand-logo { width: 46px; height: 46px; display: block; }
