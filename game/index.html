@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Race · Math Quest</title>
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2314213d'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%23ffb347' font-family='Arial' font-weight='900'>🚀</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .g-wrap { max-width: 1240px; margin: 0 auto; padding: 18px 22px 40px; position: relative; z-index: 1; }
+  .g-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .g-title { font-weight: 900; font-size: 15px; letter-spacing: .06em; }
+  .g-title b { display: block; font-size: 22px; letter-spacing: 0; }
+  .lanes { margin: 16px 0; display: grid; gap: 8px; }
+  .lane { display: grid; grid-template-columns: 170px 1fr 64px; align-items: center; gap: 10px; background: #fff; border: 3px solid var(--ink); border-radius: 16px; padding: 6px 10px; }
+  .lane .nm { font-weight: 900; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lane .road { position: relative; height: 40px; border-radius: 12px; background: repeating-linear-gradient(90deg, #eef1f7 0 24px, #e2e7f1 24px 48px); }
+  .lane .road::after { content: "🏁"; position: absolute; right: 4px; top: 4px; font-size: 26px; }
+  .lane .rk { position: absolute; top: 2px; font-size: 32px; transition: left .9s cubic-bezier(.3, 1.6, .5, 1); }
+  .lane .pts { font-weight: 900; font-size: 26px; text-align: center; }
+  .stage { background: #fff; border: 3px solid var(--ink); border-radius: 24px; box-shadow: var(--shadow); padding: 22px 26px; }
+  .qhead2 { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 900; color: var(--ink-2); }
+  .timer { font-size: 30px; font-weight: 900; min-width: 90px; text-align: center; border: 3px solid var(--ink); border-radius: 14px; padding: 2px 10px; }
+  .timer.low { background: #fde3e1; color: #b42318; }
+  .gq { font-size: clamp(22px, 2.6vw, 34px); font-weight: 800; line-height: 1.35; margin: 12px 0 18px; }
+  .gq svg { max-width: 100%; height: auto; display: block; margin: 10px auto; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .opt { display: flex; align-items: center; gap: 14px; border: 3px solid var(--ink); border-radius: 18px; padding: 14px 16px; font-size: clamp(20px, 2.2vw, 28px); font-weight: 800; color: #fff; min-height: 76px; }
+  .opt .ltr { flex: none; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--ink); display: grid; place-items: center; font-weight: 900; }
+  .opt:nth-child(1) { background: #e63946; } .opt:nth-child(2) { background: #1d7fd8; } .opt:nth-child(3) { background: #e0a400; } .opt:nth-child(4) { background: #12a150; }
+  .opt.dim { opacity: .25; } .opt.win { outline: 6px solid #ffd60a; transform: scale(1.02); }
+  .opt svg { max-height: 120px; width: auto; background: #fff; border-radius: 8px; }
+  .why { margin-top: 16px; background: #eafbf1; border: 3px solid #12b76a; border-radius: 16px; padding: 12px 16px; font-size: 20px; font-weight: 700; }
+  .who { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-weight: 900; font-size: 18px; }
+  .tchip { border: 3px solid var(--ink); border-radius: 999px; padding: 8px 16px; font-weight: 900; font-size: 18px; background: #fff; cursor: pointer; }
+  .tchip[aria-pressed="true"] { background: #12b76a; color: #fff; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+  .setup { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; }
+  .setup h2 { margin: 0 0 6px; font-size: 30px; }
+  .field { display: grid; gap: 6px; margin: 12px 0; font-weight: 900; }
+  .field input { font: inherit; font-weight: 800; padding: 10px 12px; border: 3px solid var(--ink); border-radius: 12px; }
+  .seg { display: flex; gap: 8px; flex-wrap: wrap; }
+  .seg button { border: 3px solid var(--ink); border-radius: 12px; padding: 8px 14px; font-weight: 900; background: #fff; font-size: 16px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .how li { margin: 6px 0; font-weight: 700; }
+  .podium { display: flex; align-items: flex-end; justify-content: center; gap: 16px; margin: 20px 0; }
+  .pod { text-align: center; font-weight: 900; }
+  .pod .blk { width: 170px; border: 3px solid var(--ink); border-radius: 14px 14px 0 0; display: grid; place-items: center; font-size: 46px; color: #fff; }
+  .msg { font-size: 22px; font-weight: 800; }
+  @media (max-width: 760px) { .opts, .setup { grid-template-columns: 1fr; } .lane { grid-template-columns: 110px 1fr 48px; } }
+</style>
+<script src="../assets/common.js"></script>
+<script src="../assets/loader.js"></script>
+</head>
+<body>
+<div class="g-wrap">
+  <div class="g-top">
+    <div class="g-title" id="gTitle">🚀 TEAM RACE<b>Loading…</b></div>
+    <div class="row" style="margin:0"><button class="icon-btn" id="soundBtn" aria-label="Sound on or off">🔊</button><button class="btn small" id="fsBtn">⛶ Full screen</button></div>
+  </div>
+  <div id="lanes" class="lanes"></div>
+  <main id="app"></main>
+</div>
+<script src="../assets/game.js"></script>
+</body>
+</html>

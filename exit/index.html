@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exit Ticket · Math Quest</title>
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2314213d'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%23ffb347' font-family='Arial' font-weight='900'>🎟</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .x-wrap { max-width: 1100px; margin: 0 auto; padding: 18px 22px 40px; position: relative; z-index: 1; }
+  .x-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .x-title { font-weight: 900; font-size: 15px; letter-spacing: .06em; }
+  .x-title b { display: block; font-size: 22px; letter-spacing: 0; }
+  .board { display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: start; }
+  .ticket { background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 24px; }
+  .ticket h2 { margin: 0 0 4px; font-size: 26px; }
+  .goal { font-weight: 800; color: var(--ink-2); margin-bottom: 10px; }
+  .xq { border-top: 2px dashed #ccd3e0; padding: 12px 0 6px; }
+  .xq .qt { font-size: 21px; font-weight: 800; line-height: 1.35; }
+  .xq .qt svg { max-width: 100%; height: auto; display: block; margin: 8px 0; max-height: 230px; }
+  .ch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .ch div, .ch button { display: flex; gap: 10px; align-items: center; border: 2px solid var(--ink); border-radius: 12px; padding: 8px 12px; font-size: 19px; font-weight: 700; background: #fff; text-align: left; font-family: inherit; color: var(--ink); }
+  .ch b { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 15px; }
+  .ch svg { max-height: 90px; width: auto; }
+  .ch .ok { background: #dcfae6; border-color: #12b76a; } .ch .ok b { background: #12b76a; }
+  .ch .no { background: #fee4e2; border-color: #f04438; }
+  .ch button[aria-pressed="true"] { background: #fff3cd; border-color: #e0a400; } .ch button[aria-pressed="true"] b { background: #e0a400; }
+  .open { font-size: 20px; font-weight: 800; } .open .lines { height: 70px; background: repeating-linear-gradient(transparent 0 33px, #b8c1d1 33px 35px); }
+  .self { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-weight: 800; font-size: 18px; border-top: 2px dashed #ccd3e0; padding-top: 12px; margin-top: 8px; }
+  .self span.f { font-size: 30px; }
+  .side { display: grid; gap: 14px; }
+  .side .card { padding: 16px; text-align: center; }
+  .side .qr-frame svg { width: 100%; height: auto; }
+  .why { font-size: 16px; font-weight: 700; color: #067647; margin-top: 6px; }
+  .res { text-align: center; padding: 26px; border-radius: 22px; border: 3px solid var(--ink); color: #fff; }
+  .res h2 { font-size: 40px; margin: 6px 0; }
+  .meta { color: var(--ink-2); font-weight: 700; }
+  .nm { font: inherit; font-weight: 800; padding: 10px 12px; border: 3px solid var(--ink); border-radius: 12px; width: 100%; font-size: 18px; }
+  #print { display: none; }
+  @media (max-width: 800px) { .board, .ch { grid-template-columns: 1fr; } }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body { background: #fff !important; } .floaters, .x-wrap { display: none !important; }
+    #print { display: block; }
+    .pt { width: 99%; height: 136mm; box-sizing: border-box; border: 1.5px dashed #555; border-radius: 6px; padding: 5mm 7mm; margin-bottom: 4mm; overflow: hidden; break-inside: avoid; font-family: Arial, sans-serif; color: #000; }
+    .pt:nth-child(2n) { break-after: page; }
+    .pt .hd { display: flex; justify-content: space-between; font-size: 11pt; font-weight: bold; border-bottom: 1.5px solid #000; padding-bottom: 2mm; }
+    .pt .nmrow { font-size: 11pt; margin: 2mm 0; } .pt .q { font-size: 11.5pt; font-weight: bold; margin-top: 2.5mm; }
+    .pt .q svg { max-height: 30mm; width: auto; display: block; margin: 1mm 0; }
+    .pt .cs { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: 11pt; margin: 1mm 0 0 4mm; }
+    .pt .cs svg { max-height: 16mm; width: auto; vertical-align: middle; }
+    .pt .ln { height: 14mm; background: repeating-linear-gradient(transparent 0 6.5mm, #999 6.5mm 6.8mm); }
+    .pt .sf { margin-top: 2mm; font-size: 11pt; }
+    .key { font-family: Arial, sans-serif; color: #000; } .key h2 { margin: 0 0 4mm; } .key li { margin: 3mm 0; font-size: 12pt; }
+  }
+</style>
+<script src="../assets/common.js"></script>
+<script src="../assets/qr.js"></script>
+<script src="../assets/loader.js"></script>
+</head>
+<body>
+<div class="x-wrap">
+  <div class="x-top">
+    <div class="x-title" id="xTitle">🎟️ EXIT TICKET<b>Loading…</b></div>
+    <div id="tools" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+  </div>
+  <main id="app"></main>
+</div>
+<div id="print"></div>
+<script src="../assets/exit.js"></script>
+</body>
+</html>
