@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Math Quest · Math Department</title>
-<meta name="description" content="Maths revision quizzes: Grade 6 (enVision Mathematics Topics 3 and 5) and Grade 4 (Reveal Math Unit 8).">
+<meta name="description" content="Maths revision quizzes: Grade 6 (enVision Mathematics Topics 1–8) and Grade 4 (Reveal Math Unit 8).">
 <meta name="theme-color" content="#14213d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2314213d'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%23ffb347' font-family='Arial' font-weight='900'>x²</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/common.js"></script>
 <script src="assets/qr.js"></script>
 <script src="assets/lessons.js"></script>
+<script src="assets/lessons-t1.js"></script>
+<script src="assets/lessons-t2.js"></script>
+<script src="assets/lessons-t4.js"></script>
 <script src="assets/lessons-t5a.js"></script>
 <script src="assets/lessons-t5b.js"></script>
+<script src="assets/lessons-t6.js"></script>
+<script src="assets/lessons-t8.js"></script>
 <script src="assets/lessons-g4u8.js"></script>
 <script src="assets/lessons-g4u9.js"></script>
 <script src="assets/lessons-g4u10.js"></script>
@@ -111,8 +116,14 @@
 <script>
 const grid = document.getElementById("lessonGrid");
 const TOPICS = {
+  "6-1": { grade: 6, label: "Grade 6 · Topic 1", name: "Use Positive Rational Numbers", sym: "½·0.5", book: "enVision Mathematics" },
+  "6-2": { grade: 6, label: "Grade 6 · Topic 2", name: "Integers and Rational Numbers", sym: "±", book: "enVision Mathematics" },
   "6-3": { grade: 6, label: "Grade 6 · Topic 3", name: "Numeric &amp; Algebraic Expressions", sym: "x³", book: "enVision Mathematics" },
+  "6-4": { grade: 6, label: "Grade 6 · Topic 4", name: "Equations and Inequalities", sym: "x=", book: "enVision Mathematics" },
   "6-5": { grade: 6, label: "Grade 6 · Topic 5", name: "Understand and Use Ratio and Rate", sym: "3:4", book: "enVision Mathematics" },
+  "6-6": { grade: 6, label: "Grade 6 · Topic 6", name: "Understand and Use Percent", sym: "%", book: "enVision Mathematics" },
+  "6-7": { grade: 6, label: "Grade 6 · Topic 7", name: "Area, Surface Area and Volume", sym: "▱", book: "enVision Mathematics" },
+  "6-8": { grade: 6, label: "Grade 6 · Topic 8", name: "Display, Describe and Summarize Data", sym: "📊", book: "enVision Mathematics" },
   "4-8": { grade: 4, label: "Grade 4 · Unit 8", name: "Fraction Equivalence", sym: "¾", book: "Reveal Math" },
   "4-9": { grade: 4, label: "Grade 4 · Unit 9", name: "Add and Subtract Fractions", sym: "+", book: "Reveal Math" },
   "4-10": { grade: 4, label: "Grade 4 · Unit 10", name: "Add and Subtract Mixed Numbers", sym: "1½", book: "Reveal Math" },

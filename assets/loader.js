@@ -15,7 +15,7 @@
       if (m[1] !== "4") await add("g3kit.js");          // pictures for Grades 3 and 5
       await add(`lessons-g${m[1]}u${m[2]}.js`);
     } else {
-      await add("lessons-t5a.js"); await add("lessons-t5b.js");
+      for (const f of ["lessons-t1.js", "lessons-t2.js", "lessons-t4.js", "lessons-t5a.js", "lessons-t5b.js", "lessons-t6.js", "lessons-t8.js"]) await add(f);
     }
     const L = window.LESSONS[key];
     if (!L) throw new Error("Unknown lesson");

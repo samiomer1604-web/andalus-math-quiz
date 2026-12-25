@@ -258,7 +258,8 @@
 
   function nextLesson() {
     const same = (k) => (LESSONS[k].grade || 6) === (L.grade || 6);
-    const ids = Object.keys(LESSONS).filter(same);
+    const ord = (k) => { const [t, n] = String(LESSONS[k].num).split("-").map(Number); return t * 100 + n; };
+    const ids = Object.keys(LESSONS).filter(same).sort((a, b) => ord(a) - ord(b));
     return ids[ids.indexOf(id) + 1];
   }
   function escapeHtml(s) { return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
