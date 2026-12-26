@@ -15,6 +15,7 @@
 <script src="../assets/lessons-t5b.js"></script>
 <script src="../assets/lessons-t6.js"></script>
 <script src="../assets/lessons-t8.js"></script>
+<script src="../assets/lessons-en6.js"></script>
 <script src="../assets/lessons-g4u8.js"></script>
 <script src="../assets/lessons-g4u9.js"></script>
 <script src="../assets/lessons-g4u10.js"></script>
@@ -62,7 +63,7 @@
 <script>
 const box = document.getElementById("posters");
 const topicOf = (id) => (LESSONS[id].grade || 6) + "-" + (LESSONS[id].topic || Number(id.split("-")[0]));
-const tname = (k) => { const [g, t] = k.split("-"); return `Grade ${g} · ${g === "6" ? "Topic" : "Unit"} ${t}`; };
+const tname = (k) => { const [g, t] = k.split("-"); if (isNaN(+t)) return `Grade ${g} English · ${t[0].toUpperCase() + t.slice(1)}`; return `Grade ${g} · ${g === "6" ? "Topic" : "Unit"} ${t}`; };
 const topics = [...new Set(Object.keys(LESSONS).map(topicOf))];
 let topic = new URLSearchParams(location.search).get("topic"); if (topic && !topic.includes("-")) topic = "6-" + topic;
 if (!topics.includes(topic)) topic = ""; // "" = all topics

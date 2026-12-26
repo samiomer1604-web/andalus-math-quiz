@@ -198,7 +198,7 @@
       if (!prev || pct > prev.pct) localStorage.setItem("mq-best-" + id, JSON.stringify({ pct, stars }));
     } catch (e) {}
     /* send the score to the teacher's gradebook (matched privately to the class list; nothing is read back) */
-    if (state.name && state.cls && !location.hostname.match(/^(localhost|127\.)/)) {
+    if (state.name && state.cls && L.subject !== "english" && !location.hostname.match(/^(localhost|127\.)/)) {
       try {
         fetch("https://math-department-platform.vercel.app/api/records", { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" },
           body: JSON.stringify({ action: "submit", grade: L.grade || 6, cls: state.cls, name: state.name, lesson: L.num, pct }) }).catch(() => {});
@@ -257,8 +257,8 @@
   }
 
   function nextLesson() {
-    const same = (k) => (LESSONS[k].grade || 6) === (L.grade || 6);
-    const ord = (k) => { const [t, n] = String(LESSONS[k].num).split("-").map(Number); return t * 100 + n; };
+    const same = (k) => (LESSONS[k].grade || 6) === (L.grade || 6) && (LESSONS[k].subject || "math") === (L.subject || "math");
+    const ord = (k) => { const [t, n] = String(LESSONS[k].num).split("-").map(Number); return (t || 0) * 100 + (n || 0); };
     const ids = Object.keys(LESSONS).filter(same).sort((a, b) => ord(a) - ord(b));
     return ids[ids.indexOf(id) + 1];
   }

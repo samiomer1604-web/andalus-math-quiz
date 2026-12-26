@@ -18,6 +18,7 @@
 <script src="assets/lessons-t5b.js"></script>
 <script src="assets/lessons-t6.js"></script>
 <script src="assets/lessons-t8.js"></script>
+<script src="assets/lessons-en6.js"></script>
 <script src="assets/lessons-g4u8.js"></script>
 <script src="assets/lessons-g4u9.js"></script>
 <script src="assets/lessons-g4u10.js"></script>
@@ -123,6 +124,7 @@ const TOPICS = {
   "6-5": { grade: 6, label: "Grade 6 · Topic 5", name: "Understand and Use Ratio and Rate", sym: "3:4", book: "enVision Mathematics" },
   "6-6": { grade: 6, label: "Grade 6 · Topic 6", name: "Understand and Use Percent", sym: "%", book: "enVision Mathematics" },
   "6-7": { grade: 6, label: "Grade 6 · Topic 7", name: "Area, Surface Area and Volume", sym: "▱", book: "enVision Mathematics" },
+  "6-vocabulary": { grade: 6, label: "Grade 6 English · Vocabulary", name: "Vocabulary Workshop", sym: "Aa", book: "Vocabulary Workshop", subject: "ENGLISH" },
   "6-8": { grade: 6, label: "Grade 6 · Topic 8", name: "Display, Describe and Summarize Data", sym: "📊", book: "enVision Mathematics" },
   "4-8": { grade: 4, label: "Grade 4 · Unit 8", name: "Fraction Equivalence", sym: "¾", book: "Reveal Math" },
   "4-9": { grade: 4, label: "Grade 4 · Unit 9", name: "Add and Subtract Fractions", sym: "+", book: "Reveal Math" },
@@ -168,12 +170,12 @@ function showTopic(t) {
   tabs.querySelectorAll(".topic-tab").forEach((b) => { const on = b.dataset.topic === t; b.classList.toggle("primary", on); b.setAttribute("aria-selected", on); });
   const T = TOPICS[t], ids = Object.keys(LESSONS).filter((id) => topicOf(id) === t);
   document.getElementById("heroTag").textContent = `${T.label.toUpperCase()} · ${T.book}`;
-  document.getElementById("brandGrade").firstChild.textContent = `GRADE ${T.grade} MATHEMATICS`;
+  document.getElementById("brandGrade").firstChild.textContent = `GRADE ${T.grade} ${T.subject || "MATHEMATICS"}`;
   document.getElementById("heroName").innerHTML = T.name;
   document.getElementById("heroSym").textContent = T.sym;
   document.getElementById("nLessons").textContent = `📚 ${ids.length} lessons`;
   document.getElementById("nQuestions").textContent = `❓ ${ids.reduce((n, k) => n + LESSONS[k].questions.length, 0)} questions`;
-  document.getElementById("lessonRange").textContent = `${T.label} · Lessons ${LESSONS[ids[0]].num} to ${LESSONS[ids[ids.length - 1]].num} · 15 multiple-choice questions each`;
+  document.getElementById("lessonRange").textContent = T.subject ? `${T.label} · ${ids.length} lesson${ids.length > 1 ? "s" : ""} · 15 multiple-choice questions each` : `${T.label} · Lessons ${LESSONS[ids[0]].num} to ${LESSONS[ids[ids.length - 1]].num} · 15 multiple-choice questions each`;
   document.getElementById("qrLink").href = `qr/?topic=${t}`;
   document.getElementById("foot").textContent = `${T.label} revision · Questions based on ${T.book} Grade ${T.grade}`;
   document.title = `Grade ${T.grade} Math Quest · ${T.label.replace(/^Grade \d+ · /, "")}: ${T.name.replace("&amp;", "&")}`;

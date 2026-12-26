@@ -8,10 +8,12 @@
     document.head.appendChild(s);
   });
   window.loadLesson = async function (key) {
-    if (!/^(g[345]\/)?\d{1,2}-\d{1,2}$/.test(key || "")) throw new Error("Unknown lesson");
+    if (!/^(g[345]\/)?\d{1,2}-\d{1,2}$/.test(key || "") && !/^en6\/[a-z]+-\d{1,2}$/.test(key || "")) throw new Error("Unknown lesson");
     await add("lessons.js");                           // defines f() and resets window.LESSONS
     const m = key.match(/^g([345])\/(\d+)-/);
-    if (m) {
+    if (/^en6\//.test(key)) {
+      await add("lessons-en6.js");                     // Grade 6 English
+    } else if (m) {
       if (m[1] !== "4") await add("g3kit.js");          // pictures for Grades 3 and 5
       await add(`lessons-g${m[1]}u${m[2]}.js`);
     } else {
