@@ -1,0 +1,1224 @@
+{
+  "redirects": [
+    {
+      "source": "/6031",
+      "destination": "/3-1/",
+      "permanent": false
+    },
+    {
+      "source": "/6032",
+      "destination": "/3-2/",
+      "permanent": false
+    },
+    {
+      "source": "/6033",
+      "destination": "/3-3/",
+      "permanent": false
+    },
+    {
+      "source": "/6034",
+      "destination": "/3-4/",
+      "permanent": false
+    },
+    {
+      "source": "/6035",
+      "destination": "/3-5/",
+      "permanent": false
+    },
+    {
+      "source": "/6036",
+      "destination": "/3-6/",
+      "permanent": false
+    },
+    {
+      "source": "/6701",
+      "destination": "/en6/vocab-7/",
+      "permanent": false
+    },
+    {
+      "source": "/3101",
+      "destination": "/g3/10-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3102",
+      "destination": "/g3/10-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3103",
+      "destination": "/g3/10-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3104",
+      "destination": "/g3/10-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3105",
+      "destination": "/g3/10-5/",
+      "permanent": false
+    },
+    {
+      "source": "/3106",
+      "destination": "/g3/10-6/",
+      "permanent": false
+    },
+    {
+      "source": "/3111",
+      "destination": "/g3/11-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3112",
+      "destination": "/g3/11-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3113",
+      "destination": "/g3/11-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3114",
+      "destination": "/g3/11-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3115",
+      "destination": "/g3/11-5/",
+      "permanent": false
+    },
+    {
+      "source": "/3121",
+      "destination": "/g3/12-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3122",
+      "destination": "/g3/12-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3123",
+      "destination": "/g3/12-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3124",
+      "destination": "/g3/12-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3125",
+      "destination": "/g3/12-5/",
+      "permanent": false
+    },
+    {
+      "source": "/3126",
+      "destination": "/g3/12-6/",
+      "permanent": false
+    },
+    {
+      "source": "/3127",
+      "destination": "/g3/12-7/",
+      "permanent": false
+    },
+    {
+      "source": "/3128",
+      "destination": "/g3/12-8/",
+      "permanent": false
+    },
+    {
+      "source": "/3129",
+      "destination": "/g3/12-9/",
+      "permanent": false
+    },
+    {
+      "source": "/3210",
+      "destination": "/g3/12-10/",
+      "permanent": false
+    },
+    {
+      "source": "/3211",
+      "destination": "/g3/12-11/",
+      "permanent": false
+    },
+    {
+      "source": "/3131",
+      "destination": "/g3/13-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3132",
+      "destination": "/g3/13-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3133",
+      "destination": "/g3/13-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3134",
+      "destination": "/g3/13-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3021",
+      "destination": "/g3/2-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3022",
+      "destination": "/g3/2-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3023",
+      "destination": "/g3/2-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3024",
+      "destination": "/g3/2-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3025",
+      "destination": "/g3/2-5/",
+      "permanent": false
+    },
+    {
+      "source": "/3026",
+      "destination": "/g3/2-6/",
+      "permanent": false
+    },
+    {
+      "source": "/3027",
+      "destination": "/g3/2-7/",
+      "permanent": false
+    },
+    {
+      "source": "/3028",
+      "destination": "/g3/2-8/",
+      "permanent": false
+    },
+    {
+      "source": "/3029",
+      "destination": "/g3/2-9/",
+      "permanent": false
+    },
+    {
+      "source": "/3200",
+      "destination": "/g3/2-10/",
+      "permanent": false
+    },
+    {
+      "source": "/3201",
+      "destination": "/g3/2-11/",
+      "permanent": false
+    },
+    {
+      "source": "/3202",
+      "destination": "/g3/2-12/",
+      "permanent": false
+    },
+    {
+      "source": "/3031",
+      "destination": "/g3/3-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3032",
+      "destination": "/g3/3-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3033",
+      "destination": "/g3/3-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3034",
+      "destination": "/g3/3-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3035",
+      "destination": "/g3/3-5/",
+      "permanent": false
+    },
+    {
+      "source": "/3036",
+      "destination": "/g3/3-6/",
+      "permanent": false
+    },
+    {
+      "source": "/3037",
+      "destination": "/g3/3-7/",
+      "permanent": false
+    },
+    {
+      "source": "/3041",
+      "destination": "/g3/4-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3042",
+      "destination": "/g3/4-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3043",
+      "destination": "/g3/4-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3044",
+      "destination": "/g3/4-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3045",
+      "destination": "/g3/4-5/",
+      "permanent": false
+    },
+    {
+      "source": "/3046",
+      "destination": "/g3/4-6/",
+      "permanent": false
+    },
+    {
+      "source": "/3051",
+      "destination": "/g3/5-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3052",
+      "destination": "/g3/5-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3053",
+      "destination": "/g3/5-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3054",
+      "destination": "/g3/5-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3055",
+      "destination": "/g3/5-5/",
+      "permanent": false
+    },
+    {
+      "source": "/3056",
+      "destination": "/g3/5-6/",
+      "permanent": false
+    },
+    {
+      "source": "/3057",
+      "destination": "/g3/5-7/",
+      "permanent": false
+    },
+    {
+      "source": "/3061",
+      "destination": "/g3/6-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3062",
+      "destination": "/g3/6-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3063",
+      "destination": "/g3/6-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3064",
+      "destination": "/g3/6-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3065",
+      "destination": "/g3/6-5/",
+      "permanent": false
+    },
+    {
+      "source": "/3066",
+      "destination": "/g3/6-6/",
+      "permanent": false
+    },
+    {
+      "source": "/3071",
+      "destination": "/g3/7-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3072",
+      "destination": "/g3/7-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3073",
+      "destination": "/g3/7-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3074",
+      "destination": "/g3/7-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3075",
+      "destination": "/g3/7-5/",
+      "permanent": false
+    },
+    {
+      "source": "/3076",
+      "destination": "/g3/7-6/",
+      "permanent": false
+    },
+    {
+      "source": "/3081",
+      "destination": "/g3/8-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3082",
+      "destination": "/g3/8-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3083",
+      "destination": "/g3/8-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3084",
+      "destination": "/g3/8-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3085",
+      "destination": "/g3/8-5/",
+      "permanent": false
+    },
+    {
+      "source": "/3086",
+      "destination": "/g3/8-6/",
+      "permanent": false
+    },
+    {
+      "source": "/3087",
+      "destination": "/g3/8-7/",
+      "permanent": false
+    },
+    {
+      "source": "/3091",
+      "destination": "/g3/9-1/",
+      "permanent": false
+    },
+    {
+      "source": "/3092",
+      "destination": "/g3/9-2/",
+      "permanent": false
+    },
+    {
+      "source": "/3093",
+      "destination": "/g3/9-3/",
+      "permanent": false
+    },
+    {
+      "source": "/3094",
+      "destination": "/g3/9-4/",
+      "permanent": false
+    },
+    {
+      "source": "/3095",
+      "destination": "/g3/9-5/",
+      "permanent": false
+    },
+    {
+      "source": "/3096",
+      "destination": "/g3/9-6/",
+      "permanent": false
+    },
+    {
+      "source": "/3097",
+      "destination": "/g3/9-7/",
+      "permanent": false
+    },
+    {
+      "source": "/3098",
+      "destination": "/g3/9-8/",
+      "permanent": false
+    },
+    {
+      "source": "/3099",
+      "destination": "/g3/9-9/",
+      "permanent": false
+    },
+    {
+      "source": "/4101",
+      "destination": "/g4/10-1/",
+      "permanent": false
+    },
+    {
+      "source": "/4102",
+      "destination": "/g4/10-2/",
+      "permanent": false
+    },
+    {
+      "source": "/4103",
+      "destination": "/g4/10-3/",
+      "permanent": false
+    },
+    {
+      "source": "/4104",
+      "destination": "/g4/10-4/",
+      "permanent": false
+    },
+    {
+      "source": "/4105",
+      "destination": "/g4/10-5/",
+      "permanent": false
+    },
+    {
+      "source": "/4106",
+      "destination": "/g4/10-6/",
+      "permanent": false
+    },
+    {
+      "source": "/4111",
+      "destination": "/g4/11-1/",
+      "permanent": false
+    },
+    {
+      "source": "/4112",
+      "destination": "/g4/11-2/",
+      "permanent": false
+    },
+    {
+      "source": "/4113",
+      "destination": "/g4/11-3/",
+      "permanent": false
+    },
+    {
+      "source": "/4114",
+      "destination": "/g4/11-4/",
+      "permanent": false
+    },
+    {
+      "source": "/4115",
+      "destination": "/g4/11-5/",
+      "permanent": false
+    },
+    {
+      "source": "/4121",
+      "destination": "/g4/12-1/",
+      "permanent": false
+    },
+    {
+      "source": "/4122",
+      "destination": "/g4/12-2/",
+      "permanent": false
+    },
+    {
+      "source": "/4123",
+      "destination": "/g4/12-3/",
+      "permanent": false
+    },
+    {
+      "source": "/4124",
+      "destination": "/g4/12-4/",
+      "permanent": false
+    },
+    {
+      "source": "/4125",
+      "destination": "/g4/12-5/",
+      "permanent": false
+    },
+    {
+      "source": "/4131",
+      "destination": "/g4/13-1/",
+      "permanent": false
+    },
+    {
+      "source": "/4132",
+      "destination": "/g4/13-2/",
+      "permanent": false
+    },
+    {
+      "source": "/4133",
+      "destination": "/g4/13-3/",
+      "permanent": false
+    },
+    {
+      "source": "/4134",
+      "destination": "/g4/13-4/",
+      "permanent": false
+    },
+    {
+      "source": "/4135",
+      "destination": "/g4/13-5/",
+      "permanent": false
+    },
+    {
+      "source": "/4136",
+      "destination": "/g4/13-6/",
+      "permanent": false
+    },
+    {
+      "source": "/4137",
+      "destination": "/g4/13-7/",
+      "permanent": false
+    },
+    {
+      "source": "/4138",
+      "destination": "/g4/13-8/",
+      "permanent": false
+    },
+    {
+      "source": "/4139",
+      "destination": "/g4/13-9/",
+      "permanent": false
+    },
+    {
+      "source": "/4310",
+      "destination": "/g4/13-10/",
+      "permanent": false
+    },
+    {
+      "source": "/4311",
+      "destination": "/g4/13-11/",
+      "permanent": false
+    },
+    {
+      "source": "/4141",
+      "destination": "/g4/14-1/",
+      "permanent": false
+    },
+    {
+      "source": "/4142",
+      "destination": "/g4/14-2/",
+      "permanent": false
+    },
+    {
+      "source": "/4143",
+      "destination": "/g4/14-3/",
+      "permanent": false
+    },
+    {
+      "source": "/4144",
+      "destination": "/g4/14-4/",
+      "permanent": false
+    },
+    {
+      "source": "/4145",
+      "destination": "/g4/14-5/",
+      "permanent": false
+    },
+    {
+      "source": "/4146",
+      "destination": "/g4/14-6/",
+      "permanent": false
+    },
+    {
+      "source": "/4147",
+      "destination": "/g4/14-7/",
+      "permanent": false
+    },
+    {
+      "source": "/4148",
+      "destination": "/g4/14-8/",
+      "permanent": false
+    },
+    {
+      "source": "/4149",
+      "destination": "/g4/14-9/",
+      "permanent": false
+    },
+    {
+      "source": "/4410",
+      "destination": "/g4/14-10/",
+      "permanent": false
+    },
+    {
+      "source": "/4081",
+      "destination": "/g4/8-1/",
+      "permanent": false
+    },
+    {
+      "source": "/4082",
+      "destination": "/g4/8-2/",
+      "permanent": false
+    },
+    {
+      "source": "/4083",
+      "destination": "/g4/8-3/",
+      "permanent": false
+    },
+    {
+      "source": "/4084",
+      "destination": "/g4/8-4/",
+      "permanent": false
+    },
+    {
+      "source": "/4085",
+      "destination": "/g4/8-5/",
+      "permanent": false
+    },
+    {
+      "source": "/4091",
+      "destination": "/g4/9-1/",
+      "permanent": false
+    },
+    {
+      "source": "/4092",
+      "destination": "/g4/9-2/",
+      "permanent": false
+    },
+    {
+      "source": "/4093",
+      "destination": "/g4/9-3/",
+      "permanent": false
+    },
+    {
+      "source": "/4094",
+      "destination": "/g4/9-4/",
+      "permanent": false
+    },
+    {
+      "source": "/4095",
+      "destination": "/g4/9-5/",
+      "permanent": false
+    },
+    {
+      "source": "/4096",
+      "destination": "/g4/9-6/",
+      "permanent": false
+    },
+    {
+      "source": "/5101",
+      "destination": "/g5/10-1/",
+      "permanent": false
+    },
+    {
+      "source": "/5102",
+      "destination": "/g5/10-2/",
+      "permanent": false
+    },
+    {
+      "source": "/5103",
+      "destination": "/g5/10-3/",
+      "permanent": false
+    },
+    {
+      "source": "/5104",
+      "destination": "/g5/10-4/",
+      "permanent": false
+    },
+    {
+      "source": "/5105",
+      "destination": "/g5/10-5/",
+      "permanent": false
+    },
+    {
+      "source": "/5106",
+      "destination": "/g5/10-6/",
+      "permanent": false
+    },
+    {
+      "source": "/5107",
+      "destination": "/g5/10-7/",
+      "permanent": false
+    },
+    {
+      "source": "/5108",
+      "destination": "/g5/10-8/",
+      "permanent": false
+    },
+    {
+      "source": "/5109",
+      "destination": "/g5/10-9/",
+      "permanent": false
+    },
+    {
+      "source": "/5111",
+      "destination": "/g5/11-1/",
+      "permanent": false
+    },
+    {
+      "source": "/5112",
+      "destination": "/g5/11-2/",
+      "permanent": false
+    },
+    {
+      "source": "/5113",
+      "destination": "/g5/11-3/",
+      "permanent": false
+    },
+    {
+      "source": "/5114",
+      "destination": "/g5/11-4/",
+      "permanent": false
+    },
+    {
+      "source": "/5115",
+      "destination": "/g5/11-5/",
+      "permanent": false
+    },
+    {
+      "source": "/5116",
+      "destination": "/g5/11-6/",
+      "permanent": false
+    },
+    {
+      "source": "/5117",
+      "destination": "/g5/11-7/",
+      "permanent": false
+    },
+    {
+      "source": "/5121",
+      "destination": "/g5/12-1/",
+      "permanent": false
+    },
+    {
+      "source": "/5122",
+      "destination": "/g5/12-2/",
+      "permanent": false
+    },
+    {
+      "source": "/5123",
+      "destination": "/g5/12-3/",
+      "permanent": false
+    },
+    {
+      "source": "/5124",
+      "destination": "/g5/12-4/",
+      "permanent": false
+    },
+    {
+      "source": "/5125",
+      "destination": "/g5/12-5/",
+      "permanent": false
+    },
+    {
+      "source": "/5131",
+      "destination": "/g5/13-1/",
+      "permanent": false
+    },
+    {
+      "source": "/5132",
+      "destination": "/g5/13-2/",
+      "permanent": false
+    },
+    {
+      "source": "/5133",
+      "destination": "/g5/13-3/",
+      "permanent": false
+    },
+    {
+      "source": "/5134",
+      "destination": "/g5/13-4/",
+      "permanent": false
+    },
+    {
+      "source": "/5135",
+      "destination": "/g5/13-5/",
+      "permanent": false
+    },
+    {
+      "source": "/5136",
+      "destination": "/g5/13-6/",
+      "permanent": false
+    },
+    {
+      "source": "/5141",
+      "destination": "/g5/14-1/",
+      "permanent": false
+    },
+    {
+      "source": "/5142",
+      "destination": "/g5/14-2/",
+      "permanent": false
+    },
+    {
+      "source": "/5143",
+      "destination": "/g5/14-3/",
+      "permanent": false
+    },
+    {
+      "source": "/5144",
+      "destination": "/g5/14-4/",
+      "permanent": false
+    },
+    {
+      "source": "/5145",
+      "destination": "/g5/14-5/",
+      "permanent": false
+    },
+    {
+      "source": "/5146",
+      "destination": "/g5/14-6/",
+      "permanent": false
+    },
+    {
+      "source": "/5081",
+      "destination": "/g5/8-1/",
+      "permanent": false
+    },
+    {
+      "source": "/5082",
+      "destination": "/g5/8-2/",
+      "permanent": false
+    },
+    {
+      "source": "/5083",
+      "destination": "/g5/8-3/",
+      "permanent": false
+    },
+    {
+      "source": "/5084",
+      "destination": "/g5/8-4/",
+      "permanent": false
+    },
+    {
+      "source": "/5085",
+      "destination": "/g5/8-5/",
+      "permanent": false
+    },
+    {
+      "source": "/5086",
+      "destination": "/g5/8-6/",
+      "permanent": false
+    },
+    {
+      "source": "/5091",
+      "destination": "/g5/9-1/",
+      "permanent": false
+    },
+    {
+      "source": "/5092",
+      "destination": "/g5/9-2/",
+      "permanent": false
+    },
+    {
+      "source": "/5093",
+      "destination": "/g5/9-3/",
+      "permanent": false
+    },
+    {
+      "source": "/5094",
+      "destination": "/g5/9-4/",
+      "permanent": false
+    },
+    {
+      "source": "/5095",
+      "destination": "/g5/9-5/",
+      "permanent": false
+    },
+    {
+      "source": "/5096",
+      "destination": "/g5/9-6/",
+      "permanent": false
+    },
+    {
+      "source": "/5097",
+      "destination": "/g5/9-7/",
+      "permanent": false
+    },
+    {
+      "source": "/5098",
+      "destination": "/g5/9-8/",
+      "permanent": false
+    },
+    {
+      "source": "/5099",
+      "destination": "/g5/9-9/",
+      "permanent": false
+    },
+    {
+      "source": "/6011",
+      "destination": "/1-1/",
+      "permanent": false
+    },
+    {
+      "source": "/6012",
+      "destination": "/1-2/",
+      "permanent": false
+    },
+    {
+      "source": "/6013",
+      "destination": "/1-3/",
+      "permanent": false
+    },
+    {
+      "source": "/6014",
+      "destination": "/1-4/",
+      "permanent": false
+    },
+    {
+      "source": "/6015",
+      "destination": "/1-5/",
+      "permanent": false
+    },
+    {
+      "source": "/6016",
+      "destination": "/1-6/",
+      "permanent": false
+    },
+    {
+      "source": "/6017",
+      "destination": "/1-7/",
+      "permanent": false
+    },
+    {
+      "source": "/6021",
+      "destination": "/2-1/",
+      "permanent": false
+    },
+    {
+      "source": "/6022",
+      "destination": "/2-2/",
+      "permanent": false
+    },
+    {
+      "source": "/6023",
+      "destination": "/2-3/",
+      "permanent": false
+    },
+    {
+      "source": "/6024",
+      "destination": "/2-4/",
+      "permanent": false
+    },
+    {
+      "source": "/6025",
+      "destination": "/2-5/",
+      "permanent": false
+    },
+    {
+      "source": "/6026",
+      "destination": "/2-6/",
+      "permanent": false
+    },
+    {
+      "source": "/6037",
+      "destination": "/3-7/",
+      "permanent": false
+    },
+    {
+      "source": "/6041",
+      "destination": "/4-1/",
+      "permanent": false
+    },
+    {
+      "source": "/6042",
+      "destination": "/4-2/",
+      "permanent": false
+    },
+    {
+      "source": "/6043",
+      "destination": "/4-3/",
+      "permanent": false
+    },
+    {
+      "source": "/6044",
+      "destination": "/4-4/",
+      "permanent": false
+    },
+    {
+      "source": "/6045",
+      "destination": "/4-5/",
+      "permanent": false
+    },
+    {
+      "source": "/6046",
+      "destination": "/4-6/",
+      "permanent": false
+    },
+    {
+      "source": "/6047",
+      "destination": "/4-7/",
+      "permanent": false
+    },
+    {
+      "source": "/6048",
+      "destination": "/4-8/",
+      "permanent": false
+    },
+    {
+      "source": "/6049",
+      "destination": "/4-9/",
+      "permanent": false
+    },
+    {
+      "source": "/6410",
+      "destination": "/4-10/",
+      "permanent": false
+    },
+    {
+      "source": "/6051",
+      "destination": "/5-1/",
+      "permanent": false
+    },
+    {
+      "source": "/6052",
+      "destination": "/5-2/",
+      "permanent": false
+    },
+    {
+      "source": "/6053",
+      "destination": "/5-3/",
+      "permanent": false
+    },
+    {
+      "source": "/6054",
+      "destination": "/5-4/",
+      "permanent": false
+    },
+    {
+      "source": "/6055",
+      "destination": "/5-5/",
+      "permanent": false
+    },
+    {
+      "source": "/6056",
+      "destination": "/5-6/",
+      "permanent": false
+    },
+    {
+      "source": "/6057",
+      "destination": "/5-7/",
+      "permanent": false
+    },
+    {
+      "source": "/6058",
+      "destination": "/5-8/",
+      "permanent": false
+    },
+    {
+      "source": "/6059",
+      "destination": "/5-9/",
+      "permanent": false
+    },
+    {
+      "source": "/6510",
+      "destination": "/5-10/",
+      "permanent": false
+    },
+    {
+      "source": "/6061",
+      "destination": "/6-1/",
+      "permanent": false
+    },
+    {
+      "source": "/6062",
+      "destination": "/6-2/",
+      "permanent": false
+    },
+    {
+      "source": "/6063",
+      "destination": "/6-3/",
+      "permanent": false
+    },
+    {
+      "source": "/6064",
+      "destination": "/6-4/",
+      "permanent": false
+    },
+    {
+      "source": "/6065",
+      "destination": "/6-5/",
+      "permanent": false
+    },
+    {
+      "source": "/6066",
+      "destination": "/6-6/",
+      "permanent": false
+    },
+    {
+      "source": "/6071",
+      "destination": "/7-1/",
+      "permanent": false
+    },
+    {
+      "source": "/6072",
+      "destination": "/7-2/",
+      "permanent": false
+    },
+    {
+      "source": "/6073",
+      "destination": "/7-3/",
+      "permanent": false
+    },
+    {
+      "source": "/6074",
+      "destination": "/7-4/",
+      "permanent": false
+    },
+    {
+      "source": "/6075",
+      "destination": "/7-5/",
+      "permanent": false
+    },
+    {
+      "source": "/6076",
+      "destination": "/7-6/",
+      "permanent": false
+    },
+    {
+      "source": "/6077",
+      "destination": "/7-7/",
+      "permanent": false
+    },
+    {
+      "source": "/6078",
+      "destination": "/7-8/",
+      "permanent": false
+    },
+    {
+      "source": "/6081",
+      "destination": "/8-1/",
+      "permanent": false
+    },
+    {
+      "source": "/6082",
+      "destination": "/8-2/",
+      "permanent": false
+    },
+    {
+      "source": "/6083",
+      "destination": "/8-3/",
+      "permanent": false
+    },
+    {
+      "source": "/6084",
+      "destination": "/8-4/",
+      "permanent": false
+    },
+    {
+      "source": "/6085",
+      "destination": "/8-5/",
+      "permanent": false
+    },
+    {
+      "source": "/6086",
+      "destination": "/8-6/",
+      "permanent": false
+    },
+    {
+      "source": "/6087",
+      "destination": "/8-7/",
+      "permanent": false
+    }
+  ]
+}

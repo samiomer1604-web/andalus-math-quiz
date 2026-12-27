@@ -335,3 +335,7 @@ label.field { display: block; font-weight: 800; margin-bottom: 8px; }
 .qfig svg { display: block; }
 .review .qfig, .q .qfig { margin: 6px 0; transform-origin: left top; }
 .brand .brand-logo { width: 46px; height: 46px; display: block; }
+/* short link for laptops (andalusmq.vercel.app/PIN) */
+.short-tip { margin: 12px 0 0; font-size: 14px; line-height: 1.45; opacity: .85; }
+.short-tip b { white-space: nowrap; }
+.url b { white-space: nowrap; color: var(--ink); }

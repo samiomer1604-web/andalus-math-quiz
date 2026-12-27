@@ -85,13 +85,13 @@ function draw(t) {
     <div class="qr-frame">${QR.svg(url, { color: "#14213d" })}</div>
     <div style="font-weight:800;color:var(--ink-2)">PIN</div>
     <div class="big-pin" style="font-size:44px">${L.pin}</div>
-    <div class="url">${url.replace(/^https?:\/\//, "")}</div>`;
+    <div class="url">or type <b>andalusmq.vercel.app/${L.pin}</b></div>`;
     box.appendChild(el);
   });
 }
 draw(topic);
 document.getElementById("homeQR").innerHTML = QR.svg(SITE_ROOT, { color: "#14213d" });
-document.getElementById("homeUrl").textContent = SITE_ROOT.replace(/^https?:\/\//, "");
+document.getElementById("homeUrl").textContent = "andalusmq.vercel.app";
 </script>
 </body>
 </html>

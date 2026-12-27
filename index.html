@@ -78,6 +78,7 @@
       </form>
       <div class="pin-msg" id="pinMsg"></div>
       <button class="btn dark" id="pinGo" type="button" style="margin-top:6px">Join quiz →</button>
+      <p class="short-tip">💻 On a laptop? Type <b>andalusmq.vercel.app/</b> and the PIN in the address bar, for example <b>andalusmq.vercel.app/6023</b></p>
     </div>
   </section>
 
@@ -221,7 +222,7 @@ grid.addEventListener("click", (e) => {
   document.getElementById("mTitle").textContent = L.title;
   document.getElementById("mQR").innerHTML = QR.svg(url, { color: "#14213d" });
   document.getElementById("mPin").textContent = L.pin;
-  document.getElementById("mUrl").textContent = url.replace(/^https?:\/\//, "");
+  document.getElementById("mUrl").innerHTML = `or type <b>andalusmq.vercel.app/${L.pin}</b>`;
   modal.classList.add("open");
 });
 function closeQR() { modal.classList.remove("open"); }
